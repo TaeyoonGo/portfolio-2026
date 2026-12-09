@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrawSVG 데모 — Taeyoon / TY</title>
+<style>
+:root{--white:#fff;--paper:#F8FAFC;--ink:#0F172A;--accent:#2563EB;--dark:#0F172A}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+section{padding:56px 24px;display:grid;place-items:center;gap:24px}
+[data-theme=white]{background:var(--white)}[data-theme=paper]{background:var(--paper)}[data-theme=dark]{background:var(--dark);color:#fff}
+.wordmark{display:block;width:min(100%,720px);height:auto;overflow:visible;--wm-sans:var(--ink);--wm-script:var(--accent);--wm-knock:var(--white)}
+.wordmark__sans{fill:var(--wm-sans)}
+.wordmark__script{fill:var(--wm-script);stroke:var(--wm-knock);stroke-width:26px;stroke-linejoin:round;paint-order:stroke}
+[data-theme=dark] .wordmark{--wm-sans:var(--white);--wm-knock:var(--dark)}
+.ty-mark{height:220px;width:auto;overflow:visible;--mark-knock:var(--paper)}
+.ty-mark__t{fill:var(--accent)}
+.ty-mark__y{fill:var(--ink);stroke:var(--mark-knock);stroke-width:18px;stroke-linejoin:round;paint-order:stroke}
+button{font:600 15px/1 inherit;padding:12px 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+small{color:#64748B}
+</style></head><body>
+<section data-theme="white"><svg class="wordmark" viewBox="-256 -64 1550 640" role="img" aria-label="Taeyoon">
+  <defs>
+    <mask id="wm-mask-t" maskUnits="userSpaceOnUse" x="-306" y="-114" width="1650" height="740">
+      <path class="draw-line" d="M -89 164.9 C -117.5 151.9 -122.7 102.7 -99.4 66.4 C -70.9 22.4 -13.9 -13.9 79.4 -17.8 L 294.4 -20.3" fill="none" stroke="#fff" stroke-width="90.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw-line" d="M 35.3 -24.2 L -79.9 535.3" fill="none" stroke="#fff" stroke-width="127" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path class="wordmark__sans" d="M13 400 51.6 0H187.3L225.3 400H149.6L143.9 335.5H95.7L90.7 400ZM101.4 271.6H137.8L120.3 68.2H116.6ZM239.3 400V0H399.3V77.3H320.6V155.2H396.1V230.5H320.6V322H404.5V400ZM482.4 400V268.4L418.5 0H497.8L520.1 135.5L542.4 0H621.5L557.8 268.4V400ZM734.1 403.6Q686.1 403.6 660.8 374.7Q635.5 345.7 635.5 290.9V100.9Q635.5 49.5 660.6 23Q685.7 -3.6 734.1 -3.6Q782.5 -3.6 807.6 23Q832.7 49.5 832.7 100.9V290.9Q832.7 345.7 807.4 374.7Q782 403.6 734.1 403.6ZM734.8 330Q753 330 753 294.8V99.5Q753 70 735.2 70Q715.2 70 715.2 100.2V295.2Q715.2 313.9 719.8 321.9Q724.3 330 734.8 330ZM945.4 403.6Q897.4 403.6 872.1 374.7Q846.7 345.7 846.7 290.9V100.9Q846.7 49.5 871.8 23Q897 -3.6 945.4 -3.6Q993.8 -3.6 1018.9 23Q1044 49.5 1044 100.9V290.9Q1044 345.7 1018.7 374.7Q993.3 403.6 945.4 403.6ZM946 330Q964.2 330 964.2 294.8V99.5Q964.2 70 946.5 70Q926.5 70 926.5 100.2V295.2Q926.5 313.9 931 321.9Q935.6 330 946 330ZM1058 400V0H1140.3L1177.1 191.6V0H1254.4V400H1176.2L1136.2 200V400Z"/>
+  <path class="wordmark__script" d="M -120.1 496.5 L -9.9 7.8 Q -47.9 23.2 -68.9 54.9 Q -90 86.8 -90 132.2 Q -90 153.4 -86 161.5 Q -82 169.8 -82 171 Q -112.7 171 -127.9 158.2 Q -142.9 145.3 -142.9 115.8 Q -142.9 79.4 -113.1 45.1 Q -83.2 10.6 -36.5 -10.6 Q 10.1 -32 56.6 -32 L 227.1 -35.9 Q 268.5 -37.2 297 -20.3 Q 265.9 -3.5 227.1 -2.2 L 72.3 1.7 L -33.8 491.3 Q -43.7 537.9 -78.6 537.9 Q -114.9 537.9 -120.1 496.5Z" mask="url(#wm-mask-t)"/>
+</svg>
+</section>
+<section data-theme="paper"><svg class="ty-mark" viewBox="40 -24 460 520" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="ty-mask-t" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+      <path class="draw-line" d="M 170 152 C 148 142 144 104 162 76 C 184 42 228 14 300 11 L 466 9" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw-line" d="M 266 6 L 177 438" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+    <mask id="ty-mask-y" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+      <path class="draw-line" d="M 264 84 Q 298 170 352 296" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw-line" d="M 436 54 L 356 380" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw-line" d="M 356 380 Q 340 462 272 462 Q 222 462 222 414 Q 222 366 262 366 Q 282 366 290 376" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path class="ty-mark__t" d="M146 408 L231.1 30.7 Q201.7 42.6 185.5 67.1 Q169.2 91.7 169.2 126.8 Q169.2 143.1 172.3 149.4 Q175.4 155.8 175.4 156.7 Q151.7 156.7 140 146.8 Q128.4 136.9 128.4 114.1 Q128.4 86 151.4 59.5 Q174.5 32.9 210.5 16.5 Q246.5 0 282.4 0 L414 -3 Q446 -4 468 9 Q444 22 414 23 L294.5 26 L212.6 404 Q205 440 178 440 Q150 440 146 408Z" mask="url(#ty-mask-t)"/>
+  <path class="ty-mark__y" d="M 203.8 408.1 Q 203.8 384.4 218.3 366.9 Q 232.8 349.3 257.3 349.3 Q 276.2 349.3 288.3 354.8 Q 300.3 360.3 300.3 378.7 Q 300.3 386.6 297.7 396.3 Q 289.8 389.7 284.1 387.3 Q 278.4 384.9 271.4 384.9 Q 256.9 384.9 248.8 394.5 Q 240.7 404.2 240.7 417.3 Q 240.7 432.7 249.9 440.4 Q 259.1 448.1 270.5 448.1 Q 281 448.1 288.3 443.9 Q 295.5 439.7 301.2 428.1 Q 306.9 416.5 312.2 394.1 L 381.1 80.7 Q 388 52 420 50 H 450 L 384.2 361.6 Q 372.8 415.6 346.4 442.8 Q 320.1 470 268.7 470 Q 237.6 470 220.7 453.1 Q 203.8 436.2 203.8 408.1Z M 262 72 Q 286 56 308 70 Q 314 170 355 264 L 346 306 Q 290 220 270 142 Q 264 116 248 108 Q 246 84 262 72Z" mask="url(#ty-mask-y)"/>
+</svg>
+<button id="replay">다시 그리기</button><small>GSAP 3.15 + DrawSVGPlugin · 마스크 중심선 방식</small></section>
+<section data-theme="dark"><svg class="wordmark" viewBox="-256 -64 1550 640" role="img" aria-label="Taeyoon">
+  <defs>
+    <mask id="wm-mask-t-dark" maskUnits="userSpaceOnUse" x="-306" y="-114" width="1650" height="740">
+      <path class="draw-line" d="M -89 164.9 C -117.5 151.9 -122.7 102.7 -99.4 66.4 C -70.9 22.4 -13.9 -13.9 79.4 -17.8 L 294.4 -20.3" fill="none" stroke="#fff" stroke-width="90.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="draw-line" d="M 35.3 -24.2 L -79.9 535.3" fill="none" stroke="#fff" stroke-width="127" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path class="wordmark__sans" d="M13 400 51.6 0H187.3L225.3 400H149.6L143.9 335.5H95.7L90.7 400ZM101.4 271.6H137.8L120.3 68.2H116.6ZM239.3 400V0H399.3V77.3H320.6V155.2H396.1V230.5H320.6V322H404.5V400ZM482.4 400V268.4L418.5 0H497.8L520.1 135.5L542.4 0H621.5L557.8 268.4V400ZM734.1 403.6Q686.1 403.6 660.8 374.7Q635.5 345.7 635.5 290.9V100.9Q635.5 49.5 660.6 23Q685.7 -3.6 734.1 -3.6Q782.5 -3.6 807.6 23Q832.7 49.5 832.7 100.9V290.9Q832.7 345.7 807.4 374.7Q782 403.6 734.1 403.6ZM734.8 330Q753 330 753 294.8V99.5Q753 70 735.2 70Q715.2 70 715.2 100.2V295.2Q715.2 313.9 719.8 321.9Q724.3 330 734.8 330ZM945.4 403.6Q897.4 403.6 872.1 374.7Q846.7 345.7 846.7 290.9V100.9Q846.7 49.5 871.8 23Q897 -3.6 945.4 -3.6Q993.8 -3.6 1018.9 23Q1044 49.5 1044 100.9V290.9Q1044 345.7 1018.7 374.7Q993.3 403.6 945.4 403.6ZM946 330Q964.2 330 964.2 294.8V99.5Q964.2 70 946.5 70Q926.5 70 926.5 100.2V295.2Q926.5 313.9 931 321.9Q935.6 330 946 330ZM1058 400V0H1140.3L1177.1 191.6V0H1254.4V400H1176.2L1136.2 200V400Z"/>
+  <path class="wordmark__script" d="M -120.1 496.5 L -9.9 7.8 Q -47.9 23.2 -68.9 54.9 Q -90 86.8 -90 132.2 Q -90 153.4 -86 161.5 Q -82 169.8 -82 171 Q -112.7 171 -127.9 158.2 Q -142.9 145.3 -142.9 115.8 Q -142.9 79.4 -113.1 45.1 Q -83.2 10.6 -36.5 -10.6 Q 10.1 -32 56.6 -32 L 227.1 -35.9 Q 268.5 -37.2 297 -20.3 Q 265.9 -3.5 227.1 -2.2 L 72.3 1.7 L -33.8 491.3 Q -43.7 537.9 -78.6 537.9 Q -114.9 537.9 -120.1 496.5Z" mask="url(#wm-mask-t-dark)"/>
+</svg>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/DrawSVGPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin);
+function drawScript(svg,{stroke=0.45}={}){
+  const tl=gsap.timeline();
+  svg.querySelectorAll(".draw-line").forEach((l,i)=>tl.from(l,{drawSVG:0,duration:stroke,ease:"power2.inOut"},i?"-=0.08":0));
+  return tl;
+}
+function play(){
+  const [w1,w2]=document.querySelectorAll(".wordmark");
+  const master=gsap.timeline();
+  master.from(w1.querySelector(".wordmark__sans"),{yPercent:30,autoAlpha:0,duration:1,ease:"expo.out"})
+        .add(drawScript(w1,{stroke:.55}),"-=0.6")
+        .add(drawScript(document.querySelector(".ty-mark"),{stroke:.45}),0.3)
+        .add(drawScript(w2,{stroke:.55}),0.5);
+  return master;
+}
+let tl=play();
+document.getElementById("replay").onclick=()=>{tl.progress(1).kill();gsap.set(".draw-line",{clearProps:"all"});tl=play();};
+</script></body></html>

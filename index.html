@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고태윤 | 프론트엔드 개발자 · 웹 퍼블리셔</title>
+  <meta name="description" content="6년차 프론트엔드 개발자 · 웹 퍼블리셔 고태윤(Taeyoon Ko)의 포트폴리오입니다.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/svg/TY-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/font/Anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ── Header ── -->
+  <header class="header" data-theme="white">
+    <div class="header__inner wrap">
+      <a class="header__logo" href="#top" aria-label="고태윤 포트폴리오 처음으로">
+        <svg class="ty-mark" viewBox="40 -24 460 520" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="ty-mask-t-header" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+              <path class="draw-line" d="M 170 152 C 148 142 144 104 162 76 C 184 42 228 14 300 11 L 466 9" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 266 6 L 177 438" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+            </mask>
+            <mask id="ty-mask-y-header" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+              <path class="draw-line" d="M 264 84 Q 298 170 352 296" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 436 54 L 356 380" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 356 380 Q 340 462 272 462 Q 222 462 222 414 Q 222 366 262 366 Q 282 366 290 376" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+            </mask>
+          </defs>
+          <path class="ty-mark__t" d="M146 408 L231.1 30.7 Q201.7 42.6 185.5 67.1 Q169.2 91.7 169.2 126.8 Q169.2 143.1 172.3 149.4 Q175.4 155.8 175.4 156.7 Q151.7 156.7 140 146.8 Q128.4 136.9 128.4 114.1 Q128.4 86 151.4 59.5 Q174.5 32.9 210.5 16.5 Q246.5 0 282.4 0 L414 -3 Q446 -4 468 9 Q444 22 414 23 L294.5 26 L212.6 404 Q205 440 178 440 Q150 440 146 408Z" mask="url(#ty-mask-t-header)"/>
+          <path class="ty-mark__y" d="M 203.8 408.1 Q 203.8 384.4 218.3 366.9 Q 232.8 349.3 257.3 349.3 Q 276.2 349.3 288.3 354.8 Q 300.3 360.3 300.3 378.7 Q 300.3 386.6 297.7 396.3 Q 289.8 389.7 284.1 387.3 Q 278.4 384.9 271.4 384.9 Q 256.9 384.9 248.8 394.5 Q 240.7 404.2 240.7 417.3 Q 240.7 432.7 249.9 440.4 Q 259.1 448.1 270.5 448.1 Q 281 448.1 288.3 443.9 Q 295.5 439.7 301.2 428.1 Q 306.9 416.5 312.2 394.1 L 381.1 80.7 Q 388 52 420 50 H 450 L 384.2 361.6 Q 372.8 415.6 346.4 442.8 Q 320.1 470 268.7 470 Q 237.6 470 220.7 453.1 Q 203.8 436.2 203.8 408.1Z M 262 72 Q 286 56 308 70 Q 314 170 355 264 L 346 306 Q 290 220 270 142 Q 264 116 248 108 Q 246 84 262 72Z" mask="url(#ty-mask-y-header)"/>
+        </svg>
+      </a>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-anim="hover" href="#about">About</a></li>
+          <li><a class="nav__link" data-anim="hover" href="#projects">Projects</a></li>
+          <li><a class="nav__link" data-anim="hover" href="#skills">Skills</a></li>
+          <li><a class="nav__link" data-anim="hover" href="#career">Career</a></li>
+          <li><a class="nav__link" data-anim="hover" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- 모바일 메뉴 열기: Invoker Commands로 JS 없이 동작 (모션은 Phase 2 GSAP) -->
+      <button class="header__menu-btn" type="button" commandfor="mobile-menu" command="show-modal" aria-haspopup="dialog">
+        <span class="header__menu-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── 모바일 메뉴 ── -->
+  <dialog class="menu" id="mobile-menu" aria-label="모바일 메뉴" data-theme="dark" closedby="any">
+    <div class="menu__inner">
+      <button class="menu__close" type="button" commandfor="mobile-menu" command="close">Close</button>
+      <nav aria-label="모바일 주요 메뉴">
+        <ul class="menu__list">
+          <li><a class="menu__link" href="#about">About</a></li>
+          <li><a class="menu__link" href="#projects">Projects</a></li>
+          <li><a class="menu__link" href="#skills">Skills</a></li>
+          <li><a class="menu__link" href="#career">Career</a></li>
+          <li><a class="menu__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+    <!-- ── Hero ── -->
+    <section class="hero" id="top" data-theme="white" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__name">고태윤 · Taeyoon Ko</span>
+          <span class="hero__role">프론트엔드 개발자 · 웹 퍼블리셔</span>
+        </h1>
+        <p class="hero__lead">[내용 입력]</p>
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section class="section" id="about" data-theme="paper" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="section__title" id="about-title" data-anim="split">About<span class="section__dot">.</span></h2>
+        <p class="section__placeholder">[내용 입력]</p>
+      </div>
+    </section>
+
+    <!-- ── Projects ── -->
+    <section class="section" id="projects" data-theme="white" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 class="section__title" id="projects-title" data-anim="split">Projects<span class="section__dot">.</span></h2>
+        <p class="section__placeholder">[내용 입력]</p>
+      </div>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section class="section" id="skills" data-theme="dark" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="section__title" id="skills-title" data-anim="split">Skills<span class="section__dot">.</span></h2>
+        <p class="section__placeholder">[내용 입력]</p>
+      </div>
+    </section>
+
+    <!-- ── Career ── -->
+    <section class="section" id="career" data-theme="paper" aria-labelledby="career-title">
+      <div class="wrap">
+        <h2 class="section__title" id="career-title" data-anim="split">Career<span class="section__dot">.</span></h2>
+        <p class="section__placeholder">[내용 입력]</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Contact (footer) ── -->
+  <footer class="footer" id="contact" data-theme="dark" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="section__title" id="contact-title" data-anim="split">Contact<span class="section__dot">.</span></h2>
+      <p class="section__placeholder">[내용 입력]</p>
+      <div class="footer__bottom">
+        <p class="footer__copy"><small>&copy; 2026 Taeyoon Ko</small></p>
+        <a class="footer__top" data-anim="hover" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
