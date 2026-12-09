@@ -275,26 +275,26 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
 }
 .menu .menu__link:hover { color: var(--accent-on-dark); }
 
-/* ── Hero ── */
-.hero {
+/* ── Intro ── */
+.intro {
   display: flex;
   align-items: center;
   min-height: calc(100svh - var(--header-h));
   padding-block: var(--section);
 }
-.hero__title { display: grid; gap: clamp(12px, 1.6vw, 24px); }
-.hero__name {
+.intro__title { display: grid; gap: clamp(12px, 1.6vw, 24px); }
+.intro__name {
   font-family: var(--f-display);
   font-size: var(--t-figure);
   font-weight: 400;
   line-height: 1.1;
 }
-.hero__role {
+.intro__role {
   font-size: var(--t-heading);
   font-weight: 600;
   color: var(--ink-soft);
 }
-.hero__lead {
+.intro__lead {
   margin-top: var(--gap);
   font-family: var(--f-mono);
   font-size: var(--t-small);

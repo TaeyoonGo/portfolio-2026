@@ -5,7 +5,7 @@
 ## 1. 프로젝트 개요
 
 - **무엇:** 고태윤(Taeyoon Ko)의 개인 포트폴리오 사이트. 원페이지 정적 사이트.
-- **누구:** 프론트엔드 개발자 / 웹 퍼블리셔, 총 경력 6년 (웹 에이전시 → 결제 대행사 페이플 → 푸드나무 랭킹닭컴·피키다이어트).
+- **누구:** 웹 퍼블리셔, 총 경력 6년 (웹 에이전시 → 결제 대행사 페이플 → 푸드나무 랭킹닭컴·피키다이어트).
 - **스택:** HTML + CSS + Vanilla JS + **GSAP** (애니메이션 전담, §12). 그 외 프레임워크·빌드 도구·CSS 라이브러리 사용하지 않음.
 - **배포:** GitHub Pages (정적 파일 그대로 서비스).
 
@@ -20,8 +20,6 @@
 ```
 /
 ├── index.html               # 메인 원페이지
-├── projects/                # 프로젝트 상세 페이지 (프로젝트당 1개, §13-2)
-│   └── payple-renewal.html  # 예시
 ├── CLAUDE.md
 └── assets/
     ├── css/
@@ -98,11 +96,11 @@
 | 섹션 | id | data-theme |
 |---|---|---|
 | Header | — | 현재 보이는 섹션의 테마를 따라감 (Phase 2 JS). Phase 1에서는 `white` 고정 |
-| Hero | `#top` | `white` |
+| Intro | `#top` | `white` |
 | About | `#about` | `paper` |
-| Projects | `#projects` | `white` |
 | Skills / Expertise | `#skills` | `dark` |
 | Career | `#career` | `paper` |
+| Projects | `#projects` | `white` |
 | Contact (footer) | `#contact` | `dark` |
 
 ## 5. 타이포그래피
@@ -199,8 +197,8 @@
 .header[data-theme="paper"] { --mark-knock: var(--paper); }
 .header[data-theme="dark"]  { --mark-knock: var(--dark); --mark-y: var(--white); }
 
-/* 히어로 배경 장식용 큰 모노그램 */
-.hero__giant { --mark-t: var(--paper); --mark-y: var(--paper); }
+/* 인트로 배경 장식용 큰 모노그램 */
+.intro__giant { --mark-t: var(--paper); --mark-y: var(--paper); }
 ```
 
 **규칙: knock(테두리) 색은 항상 SVG가 놓인 섹션의 배경색과 같아야 한다.** 새 테마를 추가하면 knock 변수도 같이 덮어쓴다.
@@ -249,12 +247,12 @@
 - **포인트 컬러 사용처:** 링크, 주요 버튼(CTA), 강조 키워드(`<em class="hl">`), 섹션 제목의 마침표나 첫 글자 같은 작은 악센트, 현재 내비 표시. 이 외에는 쓰지 않는다.
 - **버튼:** 기본 = `--ink` 배경 + 흰 글자, hover 시 `--accent`. 보조 버튼 = 테두리만. hover 색 전환도 CSS `transition`이 아니라 GSAP으로 처리 (§12). Phase 1에서는 `:hover`에 색만 즉시 바뀌게 둔다.
 - CSS 변수 외에 HEX/RGB 값을 직접 쓰지 않는다 (`:root` 예외).
-- 주석은 한국어로, 섹션 단위로 `/* ── Hero ── */` 형태.
+- 주석은 한국어로, 섹션 단위로 `/* ── Intro ── */` 형태.
 
 ## 9. 콘텐츠 (기본 정보)
 
 - 이름: 고태윤 / Taeyoon Ko
-- 직무: 프론트엔드 개발자 · 웹 퍼블리셔, 경력 6년
+- 직무: 웹 퍼블리셔, 경력 6년
 - 경력 흐름: 웹 에이전시 → 페이플(결제 대행사, 테크니컬팀) → 푸드나무(랭킹닭컴 메인, 피키다이어트)
 - 푸드나무 주요 업무 (자리표시용 키워드): PC/Mobile UI 개발·QA 단독 담당, 프로모션 풀페이지, EDM 이메일 코딩, Braze 인앱메시지 UI·이벤트 연동, 광고 트래킹·분석 태그 관리, SQL 데이터 추출, 회원등급제·오렌지멤버스 종료 등 대형 UI 작업, 기업 홈페이지(WordPress/Elementor) 유지보수
 - 페이플 (2022.05 ~ 2025.02, 테크니컬팀): 홈페이지 리뉴얼(Vue.js, GSAP), 개발자 센터 신규 오픈(React, Next.js), SEO 최적화, 해외 링크 결제 시스템 구축
@@ -271,7 +269,7 @@
 - 헤더 테마 전환: ScrollTrigger로 각 `section[data-theme], footer[data-theme]`의 진입을 감지해 헤더 `data-theme`를 바꾼다 (scroll 이벤트 직접 사용 금지).
 - 현재 섹션 내비 표시 (`aria-current`) — 같은 ScrollTrigger에서 처리.
 - 모바일 메뉴 (`<dialog>`) 열기/닫기 모션 — GSAP 타임라인.
-- 진입 애니메이션 (워드마크 상승, 필기체 T 나타나기, 섹션 제목·본문 등장) — GSAP + ScrollTrigger + SplitText.
+- 진입 애니메이션 (인트로 워드마크 상승, 필기체 T 나타나기, 섹션 제목·본문 등장) — GSAP + ScrollTrigger + SplitText.
 - 실제 이미지 교체.
 
 ## 12. 애니메이션 원칙 — GSAP으로 통일
@@ -335,7 +333,7 @@ mm.add({
   if (!motion) return;          // 모션 줄이기 설정이면 애니메이션 없이 최종 상태 그대로
 
   initHeaderTheme();
-  initHero();
+  initIntro();
   initReveal();
   initHover();
   if (desktop) initProjectsPin();
@@ -352,7 +350,8 @@ mm.add({
 | `data-anim="split"` | SplitText로 줄/단어 단위 등장 (섹션 제목, 문장) |
 | `data-anim="stagger"` | 자식 요소들이 순서대로 등장 (카드 목록, 태그) |
 | `data-anim="hover"` | GSAP hover 모션 대상 (버튼, 링크, 카드) |
-| `data-anim="parallax"` + `data-speed="0.2"` | 스크롤 시차 (히어로 배경 TY 등) |
+| `data-anim="parallax"` + `data-speed="0.2"` | 스크롤 시차 (인트로 배경 TY 등) |
+| `data-anim="hscroll"` | 세로 스크롤에 연동해 가로로 이동하는 텍스트 (Skills 섹션) |
 
 ```html
 <h2 class="title" data-anim="split">Projects</h2>
@@ -365,10 +364,11 @@ mm.add({
 | 대상 | 구현 |
 |---|---|
 | 헤더 테마 전환 | 섹션마다 `` ScrollTrigger.create({ trigger, start: () => `top ${header.offsetHeight}px`, end: () => `bottom ${header.offsetHeight}px`, onToggle }) `` → 헤더 `data-theme` 변경. 로고 색은 CSS 변수가 따라 바뀜 |
-| 히어로 워드마크 | 타임라인: `.wordmark__sans` 아래에서 상승 → 필기체 T가 DrawSVG로 그려짐 (§12-8) |
+| 인트로 워드마크 | 타임라인: `.wordmark__sans` 아래에서 상승 → 필기체 T가 DrawSVG로 그려짐 (§12-8) |
 | 헤더 TY 로고 | 페이지 로드 시 T → Y 순서로 DrawSVG 그려짐 (§12-8) |
-| 히어로 배경 TY | `data-anim="parallax"` — ScrollTrigger `scrub`으로 천천히 이동 |
+| 인트로 배경 TY | `data-anim="parallax"` — ScrollTrigger `scrub`으로 천천히 이동 |
 | 섹션 제목·문장 | SplitText (`type: "lines,words"`, `mask: "lines"`) + ScrollTrigger |
+| Skills 가로 스크롤 | 섹션을 `pin`하고, 내부 `.skills__track`을 세로 스크롤에 연동해 가로(`xPercent`)로 이동. `ScrollTrigger({ trigger: ".skills", pin: true, scrub: true })`. 마크업: `.skills__track` 안에 스킬 항목들을 `inline-flex`로 가로 배치, `overflow: hidden`은 `.skills` 래퍼에. Phase 1에서는 `overflow-x: auto`로 가로 스크롤 가능하게 두고, Phase 2에서 GSAP `pin` + `scrub`으로 교체 |
 | 카드·목록 | `stagger: MOTION.stagger` |
 | 버튼·링크 hover | `mouseenter`/`mouseleave`에서 `gsap.to()` (배경 `--ink` → `--accent` 등). 색 값은 CSS 변수에서 읽어 쓴다: `getComputedStyle(document.documentElement).getPropertyValue("--accent")` |
 | 모바일 메뉴 | 열기/닫기 타임라인 하나를 만들어 `play()` / `reverse()` |
@@ -423,9 +423,9 @@ function drawScript(svg, { stroke = 0.45 } = {}) {
   return tl;
 }
 
-// 히어로: 고딕 글자 상승 → T 쓰기
-function initHero() {
-  const wm = document.querySelector(".hero .wordmark");
+// 인트로: 고딕 글자 상승 → T 쓰기
+function initIntro() {
+  const wm = document.querySelector(".intro .wordmark");
   gsap.timeline({ delay: 0.2 })
     .from(wm.querySelector(".wordmark__sans"), { yPercent: 30, autoAlpha: 0, duration: MOTION.slow })
     .add(drawScript(wm, { stroke: 0.55 }), "-=0.6");
@@ -474,11 +474,8 @@ function initContactWordmark() {
 
 ### 13-2. 사이트 구조
 
-- **메인(`index.html`):** 원페이지. Hero → About → Projects → Skills → Career → Contact (§4-3).
-- **프로젝트 상세:** 모달이 아니라 **별도 HTML 페이지** (`projects/<slug>.html`). 링크 공유, 검색 노출, 이력서에 프로젝트별 URL 첨부가 가능하도록.
-  - 메인의 프로젝트 카드 → 상세 페이지 링크.
-  - 상세 페이지도 같은 `style.css`, 같은 헤더·푸터, 같은 테마 규칙을 쓴다. 하단에 이전/다음 프로젝트 링크.
-  - slug 예: `payple-renewal`, `payple-devcenter`, `payple-global-link`, `rankingdak-membership`, `rankingdak-braze`, `rankingdak-promotion`.
+- **메인(`index.html`):** 원페이지. Intro → About → Skills → Career → Projects → Contact (§4-3).
+- **프로젝트:** 별도 상세 페이지 없음. 메인 페이지의 Projects 섹션 안에서 카드 형태로 완결.
 - **데이터:** 프로젝트를 JSON + JS 렌더링으로 만들지 않는다. **HTML에 직접 작성**한다 (JS 없이도 내용이 보이고, 검색에 잡히도록).
 
 ### 13-3. 작업 단계 (Claude Code 진행 방식)
@@ -488,13 +485,12 @@ function initContactWordmark() {
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
 | 1. 뼈대 | `index.html` 기본 구조, `style.css` 공통부(변수, 리셋, 폰트, `.wrap`, `data-theme`, 헤더·푸터) | 빈 섹션들이 테마 색으로 구분되어 보임 |
-| 2. 섹션 마크업·CSS | Hero → About → Projects → Skills → Career → Contact 순서로 **한 섹션씩** | 섹션별 데스크톱 레이아웃 완성, 이미지는 `.ph` 공란 |
+| 2. 섹션 마크업·CSS | Intro → About → Skills → Career → Projects → Contact 순서로 **한 섹션씩** | 섹션별 데스크톱 레이아웃 완성, 이미지는 `.ph` 공란 |
 | 3. 반응형 | 860px 기준 모바일 일괄 점검 | 360px ~ 1440px에서 깨짐 없음 |
-| 4. 상세 페이지 | `projects/` 템플릿 1개 → 나머지 복제 | 메인 카드 ↔ 상세 페이지 이동 |
-| 5. GSAP | 헤더 테마 전환 → 히어로 DrawSVG → 스크롤 등장(SplitText, stagger) → hover → 모바일 메뉴 (§11, §12) | 모션 줄이기 설정 시 모션 없이 정상 표시 |
-| 6. 콘텐츠·이미지 | `.ph`를 실제 캡처로 교체, 문구 확정 | `[내용 입력]` 0개 |
-| 7. QA | §13-4 체크리스트 | 전 항목 통과 |
-| 8. 배포 | GitHub Pages, 메타 태그 (§13-5) | 실제 URL에서 동작 |
+| 4. GSAP | 헤더 테마 전환 → 인트로 DrawSVG → 스크롤 등장(SplitText, stagger) → hover → 모바일 메뉴 (§11, §12) | 모션 줄이기 설정 시 모션 없이 정상 표시 |
+| 5. 콘텐츠·이미지 | `.ph`를 실제 캡처로 교체, 문구 확정 | `[내용 입력]` 0개 |
+| 6. QA | §13-4 체크리스트 | 전 항목 통과 |
+| 7. 배포 | GitHub Pages, 메타 태그 (§13-5) | 실제 URL에서 동작 |
 
 - 결정이 바뀌면(섹션 추가, 색, 구조) **이 CLAUDE.md를 먼저 수정**한 뒤 코드에 반영한다.
 - 커밋 메시지는 한국어로, 단계·섹션 단위 (예: `feat: Projects 섹션 마크업`, `style: 모바일 Hero 정렬`).
@@ -517,7 +513,6 @@ function initContactWordmark() {
 
 - GitHub Pages (`main` 브랜치 루트).
 - `<head>` 필수: `title`, `meta description`, `og:title` / `og:description` / `og:image`(TY 로고 기반 1200×630), `og:url`, 파비콘(`TY-mark.svg` 기반), `theme-color: #FFFFFF`, `lang="ko"`.
-- 프로젝트 상세 페이지마다 고유한 `title`과 `description`.
 
 ### 13-6. 퍼블리셔로서 넣으면 좋은 것 (선택)
 
