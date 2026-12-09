@@ -96,11 +96,12 @@
 | 섹션 | id | data-theme |
 |---|---|---|
 | Header | — | 현재 보이는 섹션의 테마를 따라감 (Phase 2 JS). Phase 1에서는 `white` 고정 |
-| Intro | `#top` | `white` |
+| Hero | `#top` | `white` |
 | About | `#about` | `paper` |
-| Skills / Expertise | `#skills` | `dark` |
-| Career | `#career` | `paper` |
-| Projects | `#projects` | `white` |
+| Skills | `#skills` | `dark` |
+| Project | `#project` | `white` |
+| Labs | `#labs` | `paper` |
+| Archive | `#archive` | `white` |
 | Contact (footer) | `#contact` | `dark` |
 
 ## 5. 타이포그래피
@@ -197,8 +198,8 @@
 .header[data-theme="paper"] { --mark-knock: var(--paper); }
 .header[data-theme="dark"]  { --mark-knock: var(--dark); --mark-y: var(--white); }
 
-/* 인트로 배경 장식용 큰 모노그램 */
-.intro__giant { --mark-t: var(--paper); --mark-y: var(--paper); }
+/* 히어로 배경 장식용 큰 모노그램 */
+.hero__giant { --mark-t: var(--paper); --mark-y: var(--paper); }
 ```
 
 **규칙: knock(테두리) 색은 항상 SVG가 놓인 섹션의 배경색과 같아야 한다.** 새 테마를 추가하면 knock 변수도 같이 덮어쓴다.
@@ -247,7 +248,7 @@
 - **포인트 컬러 사용처:** 링크, 주요 버튼(CTA), 강조 키워드(`<em class="hl">`), 섹션 제목의 마침표나 첫 글자 같은 작은 악센트, 현재 내비 표시. 이 외에는 쓰지 않는다.
 - **버튼:** 기본 = `--ink` 배경 + 흰 글자, hover 시 `--accent`. 보조 버튼 = 테두리만. hover 색 전환도 CSS `transition`이 아니라 GSAP으로 처리 (§12). Phase 1에서는 `:hover`에 색만 즉시 바뀌게 둔다.
 - CSS 변수 외에 HEX/RGB 값을 직접 쓰지 않는다 (`:root` 예외).
-- 주석은 한국어로, 섹션 단위로 `/* ── Intro ── */` 형태.
+- 주석은 한국어로, 섹션 단위로 `/* ── Hero ── */` 형태.
 
 ## 9. 콘텐츠 (기본 정보)
 
@@ -269,7 +270,7 @@
 - 헤더 테마 전환: ScrollTrigger로 각 `section[data-theme], footer[data-theme]`의 진입을 감지해 헤더 `data-theme`를 바꾼다 (scroll 이벤트 직접 사용 금지).
 - 현재 섹션 내비 표시 (`aria-current`) — 같은 ScrollTrigger에서 처리.
 - 모바일 메뉴 (`<dialog>`) 열기/닫기 모션 — GSAP 타임라인.
-- 진입 애니메이션 (인트로 워드마크 상승, 필기체 T 나타나기, 섹션 제목·본문 등장) — GSAP + ScrollTrigger + SplitText.
+- 진입 애니메이션 (히어로 워드마크 상승, 필기체 T 나타나기, 섹션 제목·본문 등장) — GSAP + ScrollTrigger + SplitText.
 - 실제 이미지 교체.
 
 ## 12. 애니메이션 원칙 — GSAP으로 통일
@@ -333,7 +334,7 @@ mm.add({
   if (!motion) return;          // 모션 줄이기 설정이면 애니메이션 없이 최종 상태 그대로
 
   initHeaderTheme();
-  initIntro();
+  initHero();
   initReveal();
   initHover();
   if (desktop) initProjectsPin();
@@ -364,9 +365,9 @@ mm.add({
 | 대상 | 구현 |
 |---|---|
 | 헤더 테마 전환 | 섹션마다 `` ScrollTrigger.create({ trigger, start: () => `top ${header.offsetHeight}px`, end: () => `bottom ${header.offsetHeight}px`, onToggle }) `` → 헤더 `data-theme` 변경. 로고 색은 CSS 변수가 따라 바뀜 |
-| 인트로 워드마크 | 타임라인: `.wordmark__sans` 아래에서 상승 → 필기체 T가 DrawSVG로 그려짐 (§12-8) |
+| 히어로 워드마크 | 타임라인: `.wordmark__sans` 아래에서 상승 → 필기체 T가 DrawSVG로 그려짐 (§12-8) |
 | 헤더 TY 로고 | 페이지 로드 시 T → Y 순서로 DrawSVG 그려짐 (§12-8) |
-| 인트로 배경 TY | `data-anim="parallax"` — ScrollTrigger `scrub`으로 천천히 이동 |
+| 히어로 배경 TY | `data-anim="parallax"` — ScrollTrigger `scrub`으로 천천히 이동 |
 | 섹션 제목·문장 | SplitText (`type: "lines,words"`, `mask: "lines"`) + ScrollTrigger |
 | Skills 가로 스크롤 | 섹션을 `pin`하고, 내부 `.skills__track`을 세로 스크롤에 연동해 가로(`xPercent`)로 이동. `ScrollTrigger({ trigger: ".skills", pin: true, scrub: true })`. 마크업: `.skills__track` 안에 스킬 항목들을 `inline-flex`로 가로 배치, `overflow: hidden`은 `.skills` 래퍼에. Phase 1에서는 `overflow-x: auto`로 가로 스크롤 가능하게 두고, Phase 2에서 GSAP `pin` + `scrub`으로 교체 |
 | 카드·목록 | `stagger: MOTION.stagger` |
@@ -423,9 +424,9 @@ function drawScript(svg, { stroke = 0.45 } = {}) {
   return tl;
 }
 
-// 인트로: 고딕 글자 상승 → T 쓰기
-function initIntro() {
-  const wm = document.querySelector(".intro .wordmark");
+// 히어로: 고딕 글자 상승 → T 쓰기
+function initHero() {
+  const wm = document.querySelector(".hero .wordmark");
   gsap.timeline({ delay: 0.2 })
     .from(wm.querySelector(".wordmark__sans"), { yPercent: 30, autoAlpha: 0, duration: MOTION.slow })
     .add(drawScript(wm, { stroke: 0.55 }), "-=0.6");
@@ -474,8 +475,8 @@ function initContactWordmark() {
 
 ### 13-2. 사이트 구조
 
-- **메인(`index.html`):** 원페이지. Intro → About → Skills → Career → Projects → Contact (§4-3).
-- **프로젝트:** 별도 상세 페이지 없음. 메인 페이지의 Projects 섹션 안에서 카드 형태로 완결.
+- **메인(`index.html`):** 원페이지. Hero → About → Skills → Project → Labs → Archive → Contact (§4-3).
+- **프로젝트:** 별도 상세 페이지 없음. 메인 페이지의 Project 섹션 안에서 카드 형태로 완결.
 - **데이터:** 프로젝트를 JSON + JS 렌더링으로 만들지 않는다. **HTML에 직접 작성**한다 (JS 없이도 내용이 보이고, 검색에 잡히도록).
 
 ### 13-3. 작업 단계 (Claude Code 진행 방식)
@@ -485,7 +486,7 @@ function initContactWordmark() {
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
 | 1. 뼈대 | `index.html` 기본 구조, `style.css` 공통부(변수, 리셋, 폰트, `.wrap`, `data-theme`, 헤더·푸터) | 빈 섹션들이 테마 색으로 구분되어 보임 |
-| 2. 섹션 마크업·CSS | Intro → About → Skills → Career → Projects → Contact 순서로 **한 섹션씩** | 섹션별 데스크톱 레이아웃 완성, 이미지는 `.ph` 공란 |
+| 2. 섹션 마크업·CSS | Hero → About → Skills → Project → Labs → Archive → Contact 순서로 **한 섹션씩** | 섹션별 데스크톱 레이아웃 완성, 이미지는 `.ph` 공란 |
 | 3. 반응형 | 860px 기준 모바일 일괄 점검 | 360px ~ 1440px에서 깨짐 없음 |
 | 4. GSAP | 헤더 테마 전환 → 인트로 DrawSVG → 스크롤 등장(SplitText, stagger) → hover → 모바일 메뉴 (§11, §12) | 모션 줄이기 설정 시 모션 없이 정상 표시 |
 | 5. 콘텐츠·이미지 | `.ph`를 실제 캡처로 교체, 문구 확정 | `[내용 입력]` 0개 |
