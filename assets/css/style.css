@@ -277,38 +277,788 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
 
 /* ── Hero ── */
 .hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 배경 TY 모노그램 */
+.hero__bg {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+.hero__giant {
+  --mark-t: var(--paper);
+  --mark-y: var(--paper);
+  height: 80vh;
+  width: auto;
+}
+
+/* 3행 flex 컨테이너: 상단 / 중앙 / 하단 */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   min-height: calc(100svh - var(--header-h));
-  padding-block: var(--section);
+  padding-block: clamp(20px, 2.5vw, 36px);
+  gap: clamp(12px, 1.5vw, 20px);
 }
-.hero__title { display: grid; gap: clamp(12px, 1.6vw, 24px); }
-.hero__name {
+
+/* 상단: 직무(좌) + 키워드(우) */
+.hero__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--gap);
+}
+.hero__top-right { text-align: right; }
+
+.hero__job {
   font-family: var(--f-display);
-  font-size: var(--t-figure);
-  font-weight: 400;
-  line-height: 1.1;
-}
-.hero__role {
   font-size: var(--t-heading);
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hero__desc {
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+}
+.hero__kw {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
   color: var(--ink-soft);
 }
-.hero__lead {
-  margin-top: var(--gap);
+.hero__kw-sub {
+  margin-top: 6px;
   font-family: var(--f-mono);
   font-size: var(--t-small);
   color: var(--ink-mute);
 }
 
+/* 중앙: 워드마크 */
+.hero__center {
+  flex: 1;
+  min-height: 0;   /* flex 자식 최소 높이 초기화 — 없으면 콘텐츠 크기 이하로 안 줄어듦 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__heading { line-height: 1; width: 100%; }
+.hero__wordmark {
+  display: block;
+  /* 뷰포트 높이 기준으로 사이즈 결정 — 한 화면 안에 세 행이 모두 들어오도록 */
+  height: clamp(160px, 36vh, 400px);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* 하단: 연도(좌) + CTA(우) */
+.hero__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap);
+}
+.hero__year-label {
+  font-family: var(--f-display);
+  font-size: var(--t-heading);
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hero__year-since {
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+}
+
+/* ── 버튼 ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-family: var(--f-display);
+  font-size: 1rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn--primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn--primary:hover { background: var(--accent); }
+.btn--ghost {
+  border: 1.5px solid var(--rule);
+  color: var(--ink);
+}
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── About ── */
+
+/* 1. 소개 블록 */
+.about__intro-block {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+/* 프로필 이미지: 스크롤 중 화면에 고정 */
+.about__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+.about__content {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+/* 굵은 한 줄 소개 */
+.about__lead {
+  font-size: var(--t-statement);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* 경력 요약 불릿 */
+.about__list {
+  display: grid;
+  gap: 12px;
+}
+.about__list li {
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* 2. 수치 영역 */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: clamp(64px, 8vw, 120px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+
+.stat__num {
+  font-family: var(--f-display);
+  font-size: var(--t-figure);
+  font-weight: 400;
+  line-height: 1;
+}
+.stat__sup {
+  font-style: normal;
+  color: var(--accent);
+}
+.stat__label {
+  margin-top: 12px;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+}
+
+/* 3. 스킬 표 */
+.skill-table {
+  display: grid;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.skill-table__row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.skill-table__row:last-child { border-bottom: 1px solid var(--rule); }
+
+.skill-table__cat {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+}
+.skill-table__items {
+  font-family: var(--f-display);
+  font-size: var(--t-heading);
+  font-weight: 400;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* 4. Expertise */
+.expertise {
+  margin-top: clamp(80px, 10vw, 140px);
+}
+
+.expertise__title {
+  font-family: var(--f-display);
+  font-size: var(--t-l);
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.expertise__list { display: grid; }
+
+.expertise__item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(28px, 3.5vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+.expertise__item:last-child { border-bottom: 1px solid var(--rule); }
+
+.expertise__tag {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.expertise__heading {
+  margin-top: 10px;
+  font-size: var(--t-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.expertise__desc {
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  line-height: 1.7;
+  padding-top: 4px;   /* 첫 줄 베이스라인 맞춤 */
+}
+
+/* ── Skills ── */
+
+/* 뷰포트 전체 너비 사용, 텍스트 오버플로 감춤 */
+.skills__marquee-wrap {
+  overflow: hidden;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-block: clamp(16px, 2.5vw, 32px);
+}
+
+/* Phase 2: GSAP이 translateX로 무한 루프 처리 */
+.skills__marquee {
+  display: flex;
+  width: max-content;
+}
+
+/* 스킬 텍스트 — Anton 대형 디스플레이 */
+.skills__text {
+  font-family: var(--f-display);
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: .8em;   /* 두 복제본 사이 간격 */
+}
+
+
+/* ── Labs ── */
+
+/* 2열 레이아웃: 소개 사이드바(sticky) + 카드 그리드 */
+.labs__layout {
+  display: grid;
+  grid-template-columns: clamp(220px, 28%, 360px) 1fr;
+  column-gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+/* 좌 열: 섹션 소개 (sticky) */
+.labs__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 48px);
+  display: grid;
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+/* 섹션 타이틀 — Anton 대형, 화이트 테마처럼 사용 */
+.labs__heading {
+  font-family: var(--f-display);
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.0;
+  letter-spacing: .02em;
+}
+
+/* "Personal Labs." 에서 P·L에 악센트 처리 */
+.labs__heading .hl-first { color: var(--accent); }
+
+.labs__desc {
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+/* 우 열: 2×2 카드 그리드 */
+.labs__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+/* 개별 카드 */
+.labs__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* 카드 썸네일 — border-radius는 카드가 가짐 */
+.labs__card-thumb {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* 카드 텍스트 영역 */
+.labs__card-body {
+  display: grid;
+  gap: 10px;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+/* 제목 + 카테고리 묶음 */
+.labs__card-header { display: grid; gap: 4px; }
+
+.labs__card-title {
+  font-size: var(--t-heading);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.labs__card-cat {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+  letter-spacing: .03em;
+}
+
+/* 기술 태그 — project__tag와 동일 스타일 */
+.labs__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.labs__card-tag {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 3px 8px;
+  line-height: 1.4;
+}
+
+/* 후기 텍스트 */
+.labs__card-review {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  line-height: 1.7;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+
+/* ── Project (Key Project) ── */
+
+/* 프로젝트 카드 목록 — 세로 나열 */
+.project__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: clamp(72px, 10vw, 140px);
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+/* 개별 카드 — 이미지 위 + 텍스트 아래 */
+.project__item > article {
+  display: grid;
+}
+
+/* 썸네일 — 풀 너비 16:10 플레이스홀더 */
+.project__thumb { border-radius: var(--radius); }
+
+/* 텍스트 영역 */
+.project__body {
+  display: grid;
+  gap: clamp(12px, 1.5vw, 18px);
+  margin-top: clamp(20px, 2.5vw, 32px);
+}
+
+/* 제목 + 메타 묶음 */
+.project__header { display: grid; gap: 10px; }
+
+.project__name {
+  font-size: var(--t-heading);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+/* 메타 (회사 · 기간 · 기여도) */
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+}
+
+/* 메타 항목 사이 구분 */
+.project__meta > * + *::before {
+  content: "·";
+  margin-right: 16px;
+  opacity: .5;
+}
+
+.project__desc {
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  line-height: 1.75;
+  max-width: 72ch;
+}
+
+/* 기술 스택 태그 목록 */
+.project__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 기술 태그 배지 */
+.project__tag {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 4px 10px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+
+
+/* ── Archive ── */
+
+/* 2단 레이아웃: 연도 사이드바(sticky) + 콘텐츠 영역 */
+.archive__layout {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  column-gap: clamp(32px, 5vw, 72px);
+}
+
+/* 연도 사이드바 — sticky */
+.archive__year-nav {
+  position: sticky;
+  top: calc(var(--header-h) + 48px);
+  align-self: start;
+  max-height: calc(100svh - var(--header-h) - 96px);
+  overflow-y: auto;
+}
+.archive__year-nav::-webkit-scrollbar { width: 0; }
+
+.archive__year-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 연도 링크 — inactive: 흐리게, active/hover: 선명하게 */
+.archive__year-link {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.2;
+  line-height: 1.1;
+  letter-spacing: .02em;
+}
+.archive__year-link:hover { opacity: 0.55; }
+.archive__year-link.is-active { opacity: 1; }
+
+/* 연도별 콘텐츠 영역 */
+.archive__content { display: grid; }
+
+/* 연도 섹션 구분선 */
+.archive__year-section {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(40px, 5.5vw, 72px);
+}
+
+/* 연도 레이블 (대형 디스플레이) */
+.archive__year-label {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  color: var(--ink);
+  letter-spacing: .02em;
+  line-height: 1;
+  margin-bottom: clamp(24px, 3.5vw, 44px);
+}
+
+/* 카드 2열 그리드 */
+.archive__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+
+/* 개별 카드 */
+.archive__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 카테고리 태그 */
+.archive__card-tag {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.archive__card-title {
+  font-size: var(--t-heading);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.archive__card-desc {
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* 카드 내 썸네일 간격 */
+.archive__card .ph { margin-bottom: 4px; }
+
+/* ── 모바일: Archive ── */
+@media (max-width: 860px) {
+  .archive__layout {
+    grid-template-columns: 1fr;
+  }
+  .archive__year-nav {
+    position: static;
+    overflow: visible;
+    max-height: none;
+    margin-bottom: clamp(28px, 4vw, 40px);
+  }
+  .archive__year-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .archive__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* ── Footer (Contact) ── */
 .footer { padding-top: var(--section); }
+
+/* 2열 레이아웃: 폼 | 정보 */
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  margin-bottom: clamp(48px, 7vw, 88px);
+}
+
+/* ── 폼 영역 ── */
+.contact__form { display: grid; gap: clamp(14px, 1.8vw, 20px); }
+
+/* 이름 + 이메일 나란히 */
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+/* 개별 필드 */
+.contact__field { display: grid; gap: 6px; }
+
+.contact__label {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--dark-mute);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.contact__input {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--dark-rule);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  padding: 13px 16px;
+  width: 100%;
+}
+
+.contact__input::placeholder { color: var(--dark-mute); }
+
+/* 접근성: focus 아웃라인 (모션 없음 — GSAP Phase 2에서 처리) */
+.contact__input:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.contact__input--area {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.65;
+}
+
+/* 전송 버튼 */
+.contact__submit {
+  justify-self: start;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 36px;
+  cursor: pointer;
+}
+.contact__submit:hover { background: var(--accent-hover); }
+.contact__submit:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 3px;
+}
+
+/* ── 정보 열 ── */
+.contact__info-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 36px);
+}
+
+/* 미디어 플레이스홀더 (지도 대체 영역) */
+.contact__media { flex-shrink: 0; }
+[data-theme="dark"] .contact__media {
+  background: rgba(255, 255, 255, .04);
+  border-color: var(--dark-rule);
+}
+
+/* 연락처 정보 블록 */
+.contact__info { display: grid; gap: clamp(14px, 2vw, 20px); }
+
+.contact__heading {
+  font-family: var(--f-display);
+  font-size: var(--t-l);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+
+.contact__desc {
+  font-size: var(--t-body);
+  color: var(--dark-soft);
+  line-height: 1.7;
+}
+
+/* 연락처 목록 */
+.contact__details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--dark-rule);
+  padding-top: clamp(16px, 2vw, 24px);
+}
+
+.contact__detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--t-small);
+}
+
+.contact__detail-icon {
+  color: var(--dark-mute);
+  font-style: normal;
+  width: 1.2em;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.contact__detail-link {
+  color: var(--accent-on-dark);
+  text-decoration: none;
+  font-family: var(--f-mono);
+}
+.contact__detail-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* footer 하단 바 */
 .footer__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap);
-  margin-top: var(--section);
   padding-block: 28px;
   border-top: 1px solid var(--dark-rule);
   font-family: var(--f-mono);
@@ -319,6 +1069,38 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
 
 /* ── 반응형 (860px 이하) ── */
 @media (max-width: 860px) {
+  /* 헤더 */
   .nav { display: none; }
   .header__menu-btn { display: inline-flex; }
+
+  /* Hero */
+  .hero__giant { height: 55vh; }
+  .hero__top { flex-direction: column; gap: 16px; }
+  .hero__top-right { text-align: left; }
+  .hero__wordmark { max-width: 100%; }
+  .hero__bottom { flex-direction: column; align-items: flex-start; }
+
+  /* About */
+  .about__intro-block { grid-template-columns: 1fr; }
+  .about__aside { position: static; max-width: 200px; }
+  .about__stats { grid-template-columns: 1fr; gap: 32px; }
+  .skill-table__row { grid-template-columns: 1fr; gap: 6px; }
+  .expertise__item { grid-template-columns: 1fr; gap: 16px; }
+
+  /* Skills */
+  .skills__text { font-size: clamp(2.5rem, 14vw, 5rem); }
+
+  /* Labs */
+  .labs__layout { grid-template-columns: 1fr; }
+  .labs__aside { position: static; }
+  .labs__grid { grid-template-columns: 1fr; }
+
+  /* Project */
+  .project__list { gap: clamp(48px, 8vw, 80px); }
+  .project__meta > * + *::before { margin-right: 10px; }
+
+  /* Contact */
+  .contact__layout { grid-template-columns: 1fr; }
+  .contact__row { grid-template-columns: 1fr; }
+  .contact__info-col { flex-direction: column-reverse; }  /* 모바일: 정보 먼저, 미디어 아래 */
 }
