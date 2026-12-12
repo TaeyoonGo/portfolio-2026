@@ -371,6 +371,7 @@ mm.add({
 | 섹션 제목·문장 | SplitText (`type: "lines,words"`, `mask: "lines"`) + ScrollTrigger |
 | Skills 가로 스크롤 | 섹션을 `pin`하고, 내부 `.skills__track`을 세로 스크롤에 연동해 가로(`xPercent`)로 이동. `ScrollTrigger({ trigger: ".skills", pin: true, scrub: true })`. 마크업: `.skills__track` 안에 스킬 항목들을 `inline-flex`로 가로 배치, `overflow: hidden`은 `.skills` 래퍼에. Phase 1에서는 `overflow-x: auto`로 가로 스크롤 가능하게 두고, Phase 2에서 GSAP `pin` + `scrub`으로 교체 |
 | 카드·목록 | `stagger: MOTION.stagger` |
+| **About 수치 카운트업** | `.stat__num[data-count]` 요소가 뷰포트 80%에 진입하면 0 → 목표값 카운트업. `duration: 2`, `ease: "power2.out"`. `el.firstChild.textContent`로 숫자 텍스트노드만 갱신해 `.stat__sup`(th, +) 보존. `scrollTrigger.once: true`. `prefers-reduced-motion: reduce` 시 카운트업 없이 최종 숫자 표시. HTML에 `data-count="6"` 속성 필요. |
 | 버튼·링크 hover | `mouseenter`/`mouseleave`에서 `gsap.to()` (배경 `--ink` → `--accent` 등). 색 값은 CSS 변수에서 읽어 쓴다: `getComputedStyle(document.documentElement).getPropertyValue("--accent")` |
 | 모바일 메뉴 | 열기/닫기 타임라인 하나를 만들어 `play()` / `reverse()` |
 
@@ -473,33 +474,11 @@ function initContactWordmark() {
 - **보안:** 회사 화면·코드는 공개 가능한 범위만 쓴다. 내부 관리자 화면, 회원 정보, 매출 등 내부 수치는 넣지 않거나 블러 처리. 성과 수치는 공개 가능한 것만.
 - 확정되지 않은 내용은 `[내용 입력]`으로 두고 지어내지 않는다 (§2).
 
-### Key Project 카드 레이아웃 옵션
+### Key Project 카드 레이아웃
 
-현재 구현은 **세로 카드** (이미지 위 + 텍스트 아래, 풀 너비)이지만, 프로젝트 실제 이미지가 확정되면 **가로 지그재그**로 전환할 수 있다.
-
-| 방식 | 구조 | 적용 조건 |
-|------|------|----------|
-| 세로 (현재) | 이미지 위 + 텍스트 아래, 풀 너비 1열 | Phase 1 기본값, 이미지 없을 때 |
-| 가로 지그재그 (대안) | 홀수 카드: 이미지 좌 + 텍스트 우<br>짝수 카드: 텍스트 좌 + 이미지 우 | 이미지 확정 후 선택 |
-
-**가로 지그재그 구현 방법 (Phase 3 이후):**
-```css
-.project__item > article {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-/* 짝수 카드: 이미지를 오른쪽으로 */
-.project__item:nth-child(even) > article {
-  direction: rtl;   /* 또는 order: -1 on .project__thumb */
-}
-.project__item:nth-child(even) > article > * {
-  direction: ltr;   /* 텍스트 방향 원복 */
-}
-```
-- 모바일(860px)에서는 지그재그 무관하게 `grid-template-columns: 1fr` (세로 스택)
-- 이미지 확정 전에는 세로 레이아웃을 유지한다
+- 세로 카드 (이미지 위 + 텍스트 아래), 1열 풀 너비 나열
+- 이미지는 `assets/images/img_keyProject*` 파일만 사용, 없는 프로젝트는 `.ph` 플레이스홀더 유지
+- 프로젝트 진입 애니메이션은 추후 결정 (Phase 2)
 
 ### Labs (Personal Labs) 카드 레이아웃 옵션
 
