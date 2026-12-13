@@ -1,6 +1,9 @@
 /* ── GSAP 플러그인 등록 (3.13 전 플러그인 올 무료) ── */
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
+/* ── EmailJS 초기화 ── */
+emailjs.init({ publicKey: "U4dPLe9cyju41MkJl" });
+
 /* ── 새로고침 시 무조건 최상단으로 이동 ── */
 window.scrollTo(0, 0);
 
@@ -394,6 +397,49 @@ function initContactWordmark() {
 }
 
 /* ════════════════════════════════════════
+   Contact 폼 — EmailJS 전송
+   from_name / from_email / subject / message
+   전송 중 버튼 비활성 → 완료·실패 텍스트 전환
+════════════════════════════════════════ */
+function initContact() {
+  const form = document.getElementById("contact-form");
+  const btn  = form?.querySelector(".contact__submit");
+  if (!form || !btn) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (btn.disabled) return;
+
+    const data = new FormData(form);
+
+    btn.disabled    = true;
+    btn.textContent = "Sending…";
+
+    try {
+      await emailjs.send("service_fsvtcp8", "template_hp6y3wm", {
+        from_name:  data.get("name"),
+        from_email: data.get("email"),
+        subject:    data.get("subject"),
+        message:    data.get("message"),
+      });
+
+      btn.textContent = "Sent ✓";
+      form.reset();
+
+      /* 3초 후 버튼 원래대로 복원 */
+      setTimeout(() => {
+        btn.disabled    = false;
+        btn.textContent = "Send";
+      }, 3000);
+    } catch (err) {
+      console.error("EmailJS 전송 실패:", err);
+      btn.textContent = "Failed. Retry?";
+      btn.disabled    = false;
+    }
+  });
+}
+
+/* ════════════════════════════════════════
    Archive 연도 사이드바 활성화
    스크롤에 따라 현재 연도 섹션의 is-active 토글
    (모션 설정과 무관하게 항상 동작)
@@ -558,6 +604,9 @@ initArchiveYearNav();
 
 /* 프로젝트 모달: prefers-reduced-motion 무관, 항상 실행 */
 initModal();
+
+/* Contact 폼 EmailJS: prefers-reduced-motion 무관, 항상 실행 */
+initContact();
 
 /* ════════════════════════════════════════
    lazy-load 이미지 로드 완료 후 ScrollTrigger 재계산
