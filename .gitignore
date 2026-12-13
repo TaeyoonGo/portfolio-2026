@@ -1,0 +1,11 @@
+# 의존성
+node_modules/
+
+# 소스맵 (선택적으로 올릴 경우 아래 줄 삭제)
+assets/css/*.map
+assets/js/*.map
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml

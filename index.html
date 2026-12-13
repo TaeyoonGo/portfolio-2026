@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/svg/TY-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/font/Anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <!-- 새로고침 시 스크롤 위치 복원 차단: main.js보다 먼저 실행되어야 함 -->
+  <script>history.scrollRestoration = "manual";</script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -36,12 +38,12 @@
 
       <nav class="nav" aria-label="주요 메뉴">
         <ul class="nav__list">
-          <li><a class="nav__link" data-anim="hover" href="#about">About</a></li>
-          <li><a class="nav__link" data-anim="hover" href="#skills">Skills</a></li>
-          <li><a class="nav__link" data-anim="hover" href="#project">Project</a></li>
-          <li><a class="nav__link" data-anim="hover" href="#labs">Labs</a></li>
-          <li><a class="nav__link" data-anim="hover" href="#archive">Archive</a></li>
-          <li><a class="nav__link" data-anim="hover" href="#contact">Contact</a></li>
+          <li><a class="nav__link" href="#about">About<span class="nav__line" aria-hidden="true"></span></a></li>
+          <li><a class="nav__link" href="#skills">Skills<span class="nav__line" aria-hidden="true"></span></a></li>
+          <li><a class="nav__link" href="#project">Project<span class="nav__line" aria-hidden="true"></span></a></li>
+          <li><a class="nav__link" href="#labs">Labs<span class="nav__line" aria-hidden="true"></span></a></li>
+          <li><a class="nav__link" href="#archive">Archive<span class="nav__line" aria-hidden="true"></span></a></li>
+          <li><a class="nav__link" href="#contact">Contact<span class="nav__line" aria-hidden="true"></span></a></li>
         </ul>
       </nav>
 
@@ -72,11 +74,22 @@
   <main id="main" tabindex="-1">
     <!-- ── Hero ── -->
     <section class="hero" id="top" data-theme="white" aria-labelledby="hero-title">
-      <!-- 배경 장식: 큰 TY 모노그램 (Phase 2에서 parallax) -->
-      <div class="hero__bg" aria-hidden="true" data-anim="parallax" data-speed="0.2">
+      <!-- 배경 장식: 큰 TY 모노그램 (DrawSVG + parallax + floating) -->
+      <div class="hero__bg" aria-hidden="true" data-speed="0.2">
         <svg class="ty-mark hero__giant" viewBox="40 -24 460 520" focusable="false">
-          <path class="ty-mark__t" d="M146 408 L231.1 30.7 Q201.7 42.6 185.5 67.1 Q169.2 91.7 169.2 126.8 Q169.2 143.1 172.3 149.4 Q175.4 155.8 175.4 156.7 Q151.7 156.7 140 146.8 Q128.4 136.9 128.4 114.1 Q128.4 86 151.4 59.5 Q174.5 32.9 210.5 16.5 Q246.5 0 282.4 0 L414 -3 Q446 -4 468 9 Q444 22 414 23 L294.5 26 L212.6 404 Q205 440 178 440 Q150 440 146 408Z"/>
-          <path class="ty-mark__y" d="M 203.8 408.1 Q 203.8 384.4 218.3 366.9 Q 232.8 349.3 257.3 349.3 Q 276.2 349.3 288.3 354.8 Q 300.3 360.3 300.3 378.7 Q 300.3 386.6 297.7 396.3 Q 289.8 389.7 284.1 387.3 Q 278.4 384.9 271.4 384.9 Q 256.9 384.9 248.8 394.5 Q 240.7 404.2 240.7 417.3 Q 240.7 432.7 249.9 440.4 Q 259.1 448.1 270.5 448.1 Q 281 448.1 288.3 443.9 Q 295.5 439.7 301.2 428.1 Q 306.9 416.5 312.2 394.1 L 381.1 80.7 Q 388 52 420 50 H 450 L 384.2 361.6 Q 372.8 415.6 346.4 442.8 Q 320.1 470 268.7 470 Q 237.6 470 220.7 453.1 Q 203.8 436.2 203.8 408.1Z M 262 72 Q 286 56 308 70 Q 314 170 355 264 L 346 306 Q 290 220 270 142 Q 264 116 248 108 Q 246 84 262 72Z"/>
+          <defs>
+            <mask id="ty-mask-t-bg" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+              <path class="draw-line" d="M 170 152 C 148 142 144 104 162 76 C 184 42 228 14 300 11 L 466 9" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 266 6 L 177 438" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+            </mask>
+            <mask id="ty-mask-y-bg" maskUnits="userSpaceOnUse" x="-10" y="-74" width="560" height="620">
+              <path class="draw-line" d="M 264 84 Q 298 170 352 296" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 436 54 L 356 380" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="draw-line" d="M 356 380 Q 340 462 272 462 Q 222 462 222 414 Q 222 366 262 366 Q 282 366 290 376" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+            </mask>
+          </defs>
+          <path class="ty-mark__t" d="M146 408 L231.1 30.7 Q201.7 42.6 185.5 67.1 Q169.2 91.7 169.2 126.8 Q169.2 143.1 172.3 149.4 Q175.4 155.8 175.4 156.7 Q151.7 156.7 140 146.8 Q128.4 136.9 128.4 114.1 Q128.4 86 151.4 59.5 Q174.5 32.9 210.5 16.5 Q246.5 0 282.4 0 L414 -3 Q446 -4 468 9 Q444 22 414 23 L294.5 26 L212.6 404 Q205 440 178 440 Q150 440 146 408Z" mask="url(#ty-mask-t-bg)"/>
+          <path class="ty-mark__y" d="M 203.8 408.1 Q 203.8 384.4 218.3 366.9 Q 232.8 349.3 257.3 349.3 Q 276.2 349.3 288.3 354.8 Q 300.3 360.3 300.3 378.7 Q 300.3 386.6 297.7 396.3 Q 289.8 389.7 284.1 387.3 Q 278.4 384.9 271.4 384.9 Q 256.9 384.9 248.8 394.5 Q 240.7 404.2 240.7 417.3 Q 240.7 432.7 249.9 440.4 Q 259.1 448.1 270.5 448.1 Q 281 448.1 288.3 443.9 Q 295.5 439.7 301.2 428.1 Q 306.9 416.5 312.2 394.1 L 381.1 80.7 Q 388 52 420 50 H 450 L 384.2 361.6 Q 372.8 415.6 346.4 442.8 Q 320.1 470 268.7 470 Q 237.6 470 220.7 453.1 Q 203.8 436.2 203.8 408.1Z M 262 72 Q 286 56 308 70 Q 314 170 355 264 L 346 306 Q 290 220 270 142 Q 264 116 248 108 Q 246 84 262 72Z" mask="url(#ty-mask-y-bg)"/>
         </svg>
       </div>
 
@@ -118,7 +131,7 @@
             <p class="hero__year-since">Since 2020</p>
           </div>
           <div class="hero__bottom-right">
-            <a class="btn btn--primary" data-anim="hover" href="#project">Project 보기 ↓</a>
+            <a class="btn--editorial" data-anim="hover" href="#project">Project 보기 ↓</a>
           </div>
         </div>
       </div>
@@ -145,13 +158,13 @@
               <li>웹 에이전시, PG사, 이커머스를 거치며 6년간 웹 퍼블리싱과 프론트엔드 개발을 해 왔습니다.</li>
               <li>랭킹닭컴의 PC·모바일 UI 개발과 QA를 혼자 맡아 운영했습니다.</li>
               <li>프로모션 풀페이지, EDM, Braze 인앱 메시지처럼 마케팅 일정에 맞춘 작업을 빠르게 내놓아 왔습니다.</li>
-              <li>Vue.js·GSAP로 홈페이지를 리뉴얼하고, React·Next.js로 개발자 센터를 새로 열었습니다.</li>
+              <li>Vue.js·GSAP로 홈페이지를 리뉴얼하고, React·Next.js·Tailwind CSS로 개발자 센터를 새로 열었습니다.</li>
               <li>광고 트래킹과 분석 태그를 관리하고, SQL로 마케팅 대상자를 추출하는 일까지 맡았습니다.</li>
               <li>기획, 디자인, 마케팅, 개발 사이에서 요구사항을 정리하고 문서화 작업을 했습니다.</li>
             </ul>
 
             <div class="about__cta" data-anim="reveal">
-              <a class="btn btn--primary" data-anim="hover" href="#labs">작업 보기 →</a>
+              <a class="btn--editorial" data-anim="hover" href="#labs">작업 보기 →</a>
             </div>
           </div>
         </div>
@@ -159,15 +172,15 @@
         <!-- 2. 수치 영역 -->
         <div class="about__stats" data-anim="stagger">
           <div class="stat">
-            <p class="stat__num">6<em class="stat__sup">th</em></p>
+            <p class="stat__num" data-count="6">6<em class="stat__sup">th</em></p>
             <p class="stat__label">Years of Experience</p>
           </div>
           <div class="stat">
-            <p class="stat__num">20<em class="stat__sup">+</em></p>
+            <p class="stat__num" data-count="20">20<em class="stat__sup">+</em></p>
             <p class="stat__label">Projects</p>
           </div>
           <div class="stat">
-            <p class="stat__num">4<em class="stat__sup">+</em></p>
+            <p class="stat__num" data-count="4">4<em class="stat__sup">+</em></p>
             <p class="stat__label">Solo-Owned Projects</p>
           </div>
         </div>
@@ -255,22 +268,22 @@
     </section>
 
     <!-- ── Skills ── -->
-    <section class="section skills" id="skills" data-theme="dark" aria-labelledby="skills-title">
-      <!-- 접근성용 숨김 제목 -->
+    <section class="skills" id="skills" data-theme="dark" aria-labelledby="skills-title">
       <h2 class="sr-only" id="skills-title">Skills</h2>
 
-      <!-- 마키 텍스트: Phase 2에서 GSAP translateX 무한 루프 -->
-      <div class="skills__marquee-wrap">
-        <div class="skills__marquee" data-anim="marquee">
-          <!-- 첫 번째: 접근성용 실제 텍스트 -->
-          <p class="skills__text">
-            HTML5 CSS3 SCSS JavaScript jQuery Vue.js React Next.js GSAP Git Gulp PostgreSQL
-          </p>
-          <!-- 두 번째: Phase 2 무한 루프용 복제본 -->
-          <p class="skills__text" aria-hidden="true">
-            HTML5 CSS3 SCSS JavaScript jQuery Vue.js React Next.js GSAP Git Gulp PostgreSQL
-          </p>
-        </div>
+      <!-- Phase 2: GSAP pin + scrub으로 가로 이동 -->
+      <div class="skills__track" data-anim="hscroll">
+        <span class="skills__item">HTML5</span>
+        <span class="skills__item">CSS</span>
+        <span class="skills__item">SCSS</span>
+        <span class="skills__item">JavaScript</span>
+        <span class="skills__item">jQuery</span>
+        <span class="skills__item">Vue.js</span>
+        <span class="skills__item">React</span>
+        <span class="skills__item">Next.js</span>
+        <span class="skills__item">GSAP</span>
+        <span class="skills__item">Git</span>
+        <span class="skills__item">SQL</span>
       </div>
     </section>
 
@@ -281,71 +294,51 @@
 
         <ul class="project__list" data-anim="stagger">
 
-          <!-- 01. 에프앤플필먼트 리뉴얼 -->
+          <!-- 01. 페이플 개발가이드 -->
           <li class="project__item" data-anim="reveal">
             <article>
               <div class="project__imgs">
-                <div class="ph project__img-ph" role="img" aria-label="에프앤플필먼트 리뉴얼 썸네일 (이미지 준비 중)"></div>
+                <img class="project__img" src="assets/images/img_keyproject_developercenter.png" alt="페이플 개발가이드 메인 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-devcenter" aria-label="페이플 개발가이드 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
               </div>
               <div class="project__body">
                 <div class="project__header">
-                  <h3 class="project__name">에프앤플필먼트 리뉴얼</h3>
+                  <h3 class="project__name">페이플 개발가이드</h3>
                   <div class="project__meta">
-                    <span class="project__company">푸드나무</span>
-                    <time class="project__period" datetime="2026-11/2026-12">2026.11 ~ 2026.12</time>
+                    <span class="project__company">페이플</span>
+                    <time class="project__period" datetime="2024">2024</time>
                     <span class="project__contrib">기여도 100%</span>
                   </div>
                 </div>
-                <p class="project__desc">푸드나무 자사몰 에프앤플필먼트 웹사이트 전면 리뉴얼 작업. 기획이 필요 없는 불필요한 디자인 요소를 정리하고, 반응형 마크업과 UI를 구현했습니다.</p>
+                <p class="project__desc">결제 연동 고객사를 위한 개발 가이드 웹사이트 신규 구축. Next.js 기반 환경 세팅부터 SEO·성능 최적화까지 프론트엔드 전 과정 단독 담당.</p>
                 <ul class="project__stack" aria-label="사용 기술">
-                  <li class="project__tag">HTML</li>
-                  <li class="project__tag">CSS</li>
-                  <li class="project__tag">jQuery</li>
-                  <li class="project__tag">fullpage.js</li>
-                  <li class="project__tag">Kakao Map</li>
-                  <li class="project__tag">반응형</li>
+                  <li class="project__tag">React</li>
+                  <li class="project__tag">Next.js</li>
+                  <li class="project__tag">Tailwind CSS</li>
+                  <li class="project__tag">SEO</li>
+                  <li class="project__tag">Google Analytics</li>
                 </ul>
               </div>
             </article>
           </li>
 
-          <!-- 02. 랭킹닭컴 회원등급제 개편 및 오렌지멤버스 제거 -->
-          <li class="project__item" data-anim="reveal">
-            <article>
-              <div class="project__imgs">
-                <div class="ph project__img-ph" role="img" aria-label="랭킹닭컴 회원등급제 개편 썸네일 (이미지 준비 중)"></div>
-              </div>
-              <div class="project__body">
-                <div class="project__header">
-                  <h3 class="project__name">랭킹닭컴 회원등급제 개편 및 오렌지멤버스 제거</h3>
-                  <div class="project__meta">
-                    <span class="project__company">푸드나무</span>
-                    <time class="project__period" datetime="2026-08/2026-09">2026.08 ~ 2026.09</time>
-                    <span class="project__contrib">기여도 100%</span>
-                  </div>
-                </div>
-                <p class="project__desc">랭킹닭컴 회원등급제 전면 개편과 오렌지멤버스 서비스 종료에 따른 관련 UI 제거 작업. 구매 흐름 전반에 걸친 UI 변경을 1인 담당으로 진행했습니다.</p>
-                <ul class="project__stack" aria-label="사용 기술">
-                  <li class="project__tag">HTML</li>
-                  <li class="project__tag">CSS</li>
-                  <li class="project__tag">JavaScript</li>
-                </ul>
-              </div>
-            </article>
-          </li>
-
-          <!-- 03. 페이플 홈페이지 리뉴얼 -->
+          <!-- 02. 페이플 홈페이지 리뉴얼 -->
           <li class="project__item" data-anim="reveal">
             <article>
               <div class="project__imgs">
                 <img class="project__img" src="assets/images/img_keyproject_main.png" alt="페이플 홈페이지 리뉴얼 메인 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-payple-main" aria-label="페이플 홈페이지 리뉴얼 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
               </div>
               <div class="project__body">
                 <div class="project__header">
                   <h3 class="project__name">페이플 홈페이지 리뉴얼</h3>
                   <div class="project__meta">
                     <span class="project__company">페이플</span>
-                    <time class="project__period" datetime="2023-02/2023-05">2023.02 ~ 2023.05</time>
+                    <time class="project__period" datetime="2023">2023</time>
                     <span class="project__contrib">기여도 100%</span>
                   </div>
                 </div>
@@ -353,7 +346,6 @@
                 <ul class="project__stack" aria-label="사용 기술">
                   <li class="project__tag">Vue.js</li>
                   <li class="project__tag">GSAP</li>
-                  <li class="project__tag">HTML</li>
                   <li class="project__tag">SCSS</li>
                   <li class="project__tag">반응형</li>
                 </ul>
@@ -361,45 +353,50 @@
             </article>
           </li>
 
-          <!-- 04. 개발자 센터 신규 오픈 -->
+          <!-- 03. 천재교육 T셀파 -->
           <li class="project__item" data-anim="reveal">
             <article>
               <div class="project__imgs">
-                <img class="project__img" src="assets/images/img_keyproject_developercenter.png" alt="개발자 센터 메인 화면" loading="lazy">
+                <img class="project__img" src="assets/images/img_keyproject_tselfa.gif" alt="천재교육 T셀파 사이트 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-tselfa" aria-label="천재교육 T셀파 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
               </div>
               <div class="project__body">
                 <div class="project__header">
-                  <h3 class="project__name">개발자 센터 신규 오픈</h3>
+                  <h3 class="project__name">천재교육 T셀파</h3>
                   <div class="project__meta">
-                    <span class="project__company">페이플</span>
-                    <time class="project__period" datetime="2024-01/2024-04">2024.01 ~ 2024.04</time>
-                    <span class="project__contrib">기여도 100%</span>
+                    <span class="project__company">돔팸</span>
+                    <time class="project__period" datetime="2020/2021">2020 ~ 2021</time>
+                    <span class="project__contrib">기여도 40%</span>
                   </div>
                 </div>
-                <p class="project__desc">React + Next.js 기반 개발자 센터 신규 구축. 문서형 UI 설계, SEO 최적화, 결제 연동 가이드 페이지 개발 담당.</p>
+                <p class="project__desc">천재교육 선생님 전용 교수학습 플랫폼 T셀파 구축. 3개 이상의 회사가 참여한 대규모 프로젝트로, 복잡한 협업 환경에서의 퍼블리싱 및 크로스브라우징 대응 담당.</p>
                 <ul class="project__stack" aria-label="사용 기술">
-                  <li class="project__tag">React</li>
-                  <li class="project__tag">Next.js</li>
-                  <li class="project__tag">SEO</li>
                   <li class="project__tag">HTML</li>
                   <li class="project__tag">CSS</li>
+                  <li class="project__tag">jQuery</li>
+                  <li class="project__tag">반응형</li>
                 </ul>
               </div>
             </article>
           </li>
 
-          <!-- 05. 마크로젠 -->
+          <!-- 04. 마크로젠 -->
           <li class="project__item" data-anim="reveal">
             <article>
               <div class="project__imgs">
                 <img class="project__img" src="assets/images/img_keyProject_marcrogen.gif" alt="마크로젠 사이트 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-macrogen" aria-label="마크로젠 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
               </div>
               <div class="project__body">
                 <div class="project__header">
                   <h3 class="project__name">마크로젠</h3>
                   <div class="project__meta">
                     <span class="project__company">돔팸</span>
-                    <time class="project__period" datetime="2021-09/2022-01">2021.09 ~ 2022.01</time>
+                    <time class="project__period" datetime="2021/2022">2021 ~ 2022</time>
                     <span class="project__contrib">기여도 40%</span>
                   </div>
                 </div>
@@ -413,26 +410,34 @@
             </article>
           </li>
 
-          <!-- 06. 천재교육 T셀파 -->
+          <!-- 05. 에프앤플필먼트 리뉴얼 -->
           <li class="project__item" data-anim="reveal">
             <article>
               <div class="project__imgs">
-                <img class="project__img" src="assets/images/img_keyproject_tselfa.gif" alt="천재교육 T셀파 사이트 화면" loading="lazy">
+                <div class="ph ph--wip project__img-ph" role="img" aria-label="에프앤플필먼트 리뉴얼 썸네일 (작업 진행 중)">
+                  <span class="ph__wip-dot" aria-hidden="true"></span>
+                  <span class="ph__wip-label">현재 작업중</span>
+                </div>
+                <button class="project__overlay" type="button" data-modal="modal-fnf" aria-label="에프앤플필먼트 리뉴얼 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
               </div>
               <div class="project__body">
                 <div class="project__header">
-                  <h3 class="project__name">천재교육 T셀파</h3>
+                  <h3 class="project__name">에프앤플필먼트 리뉴얼</h3>
                   <div class="project__meta">
-                    <span class="project__company">돔팸</span>
-                    <time class="project__period" datetime="2020-12/2021-07">2020.12 ~ 2021.07</time>
-                    <span class="project__contrib">기여도 40%</span>
+                    <span class="project__company">푸드나무</span>
+                    <time class="project__period" datetime="2026">2026 ~ 진행중</time>
+                    <span class="project__contrib">기여도 100%</span>
                   </div>
                 </div>
-                <p class="project__desc">천재교육 선생님 전용 교수학습 플랫폼 T셀파 구축. 3개 이상의 회사가 참여한 대규모 프로젝트로, 복잡한 협업 환경에서의 퍼블리싱 및 크로스브라우징 대응 담당.</p>
+                <p class="project__desc">푸드나무 자사몰 에프앤플필먼트 웹사이트 전면 리뉴얼 작업. 기획·디자인 단계부터 참여하여 반응형 마크업과 UI를 구현했습니다.</p>
                 <ul class="project__stack" aria-label="사용 기술">
                   <li class="project__tag">HTML</li>
                   <li class="project__tag">CSS</li>
                   <li class="project__tag">jQuery</li>
+                  <li class="project__tag">fullpage.js</li>
+                  <li class="project__tag">Kakao Map</li>
                   <li class="project__tag">반응형</li>
                 </ul>
               </div>
@@ -459,7 +464,12 @@
 
             <!-- 01 -->
             <article class="labs__card" data-anim="reveal">
-              <div class="ph ph--16x10 labs__card-thumb" role="img" aria-label="포트폴리오 2026 썸네일 (이미지 준비 중)"></div>
+              <div class="labs__card-media">
+                <div class="ph ph--16x10 labs__card-thumb" role="img" aria-label="포트폴리오 2026 썸네일 (이미지 준비 중)"></div>
+                <button class="project__overlay" type="button" data-modal="modal-portfolio-2026" aria-label="포트폴리오 2026 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
+              </div>
               <div class="labs__card-body">
                 <div class="labs__card-header">
                   <h3 class="labs__card-title">포트폴리오 2026</h3>
@@ -481,7 +491,12 @@
 
             <!-- 02 -->
             <article class="labs__card" data-anim="reveal">
-              <img class="labs__card-thumb" src="assets/images/img_portfolio_2025.png" alt="포트폴리오 2025 메인 화면" loading="lazy">
+              <div class="labs__card-media">
+                <img class="labs__card-thumb" src="assets/images/img_portfolio_2025.png" alt="포트폴리오 2025 메인 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-portfolio-2025" aria-label="포트폴리오 2025 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
+              </div>
               <div class="labs__card-body">
                 <div class="labs__card-header">
                   <h3 class="labs__card-title">포트폴리오 2025</h3>
@@ -501,7 +516,12 @@
 
             <!-- 03 -->
             <article class="labs__card" data-anim="reveal">
-              <img class="labs__card-thumb" src="assets/images/img_portfolio_2022.png" alt="포트폴리오 2022 메인 화면" loading="lazy">
+              <div class="labs__card-media">
+                <img class="labs__card-thumb" src="assets/images/img_portfolio_2022.png" alt="포트폴리오 2022 메인 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-portfolio-2022" aria-label="포트폴리오 2022 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
+              </div>
               <div class="labs__card-body">
                 <div class="labs__card-header">
                   <h3 class="labs__card-title">포트폴리오 2022</h3>
@@ -519,7 +539,12 @@
 
             <!-- 04 -->
             <article class="labs__card" data-anim="reveal">
-              <img class="labs__card-thumb" src="assets/images/img_portfolio_2020.png" alt="포트폴리오 2020 메인 화면" loading="lazy">
+              <div class="labs__card-media">
+                <img class="labs__card-thumb" src="assets/images/img_portfolio_2020.png" alt="포트폴리오 2020 메인 화면" loading="lazy">
+                <button class="project__overlay" type="button" data-modal="modal-portfolio-2020" aria-label="포트폴리오 2020 상세 보기">
+                  <span class="project__overlay-label">작업 회고 →</span>
+                </button>
+              </div>
               <div class="labs__card-body">
                 <div class="labs__card-header">
                   <h3 class="labs__card-title">포트폴리오 2020</h3>
@@ -549,7 +574,7 @@
           <!-- 연도 사이드바 (Phase 2에서 ScrollTrigger로 is-active 자동 전환) -->
           <nav class="archive__year-nav" aria-label="연도별 보기">
             <ul class="archive__year-list">
-              <li><a class="archive__year-link is-active" href="#ay-2026">2026</a></li>
+              <li><a class="archive__year-link" href="#ay-2026">2026</a></li>
               <li><a class="archive__year-link" href="#ay-2025">2025</a></li>
               <li><a class="archive__year-link" href="#ay-2024">2024</a></li>
               <li><a class="archive__year-link" href="#ay-2023">2023</a></li>
@@ -567,19 +592,38 @@
               <span class="archive__year-label" aria-hidden="true">2026</span>
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Renewal</span>
-                  <img class="archive__card-img" src="assets/images/img_rankingdak_mypage.png" alt="마이랭닭 리뉴얼" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_rankingdak_mypage.png" alt="마이랭닭 리뉴얼" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-rankingdak" aria-label="마이랭닭 리뉴얼 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">마이랭닭 리뉴얼</h3>
                   <p class="archive__card-desc">백엔드 개발자와 협업하여 마이랭닭 페이지를 리뉴얼하고, 오렌지멤버스 서비스 종료에 따른 관련 UI 제거 작업을 함께 진행했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <div class="ph ph--16x9" role="img" aria-label="에프앤플필먼트 이미지"></div>
+                  <div class="archive__card-media">
+                    <div class="ph ph--16x9 ph--wip" role="img" aria-label="에프앤플필먼트 이미지 (작업 진행 중)">
+                      <span class="ph__wip-dot" aria-hidden="true"></span>
+                      <span class="ph__wip-label">현재 작업중</span>
+                    </div>
+                    <button class="project__overlay" type="button" data-modal="modal-fnf" aria-label="에프앤플필먼트 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">에프앤플필먼트</h3>
                   <p class="archive__card-desc">PHP 보안 이슈 대응을 계기로 작업을 진행했으며, 미사용 페이지 정리 등 구조 개선을 위한 기획·디자인 단계부터 함께 참여했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Analytics</span>
+                  <div class="archive__card-media">
+                    <div class="ph ph--16x9" role="img" aria-label="광고 트래킹 · 분석 태그 관리 (이미지 준비 중)"></div>
+                    <button class="project__overlay" type="button" data-modal="modal-archive-analytics" aria-label="광고 트래킹 · 분석 태그 관리 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">광고 트래킹 · 분석 태그 관리</h3>
                   <p class="archive__card-desc">광고 트래킹 태그 통합 관리와 함께, DBeaver를 통해 PostgreSQL로 필요한 데이터를 직접 추출하는 업무를 병행했습니다.</p>
                 </article>
@@ -591,14 +635,24 @@
               <span class="archive__year-label" aria-hidden="true">2025</span>
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Campaign</span>
-                  <img class="archive__card-img" src="assets/images/img_rankingdak_awards.png" alt="시즌 프로모션 풀페이지" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_rankingdak_awards.png" alt="시즌 프로모션 풀페이지" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-promo" aria-label="시즌 프로모션 풀페이지 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">시즌 프로모션 풀페이지</h3>
                   <p class="archive__card-desc">이미지 코딩 방식에서 SEO를 고려한 시맨틱 퍼블리싱으로 전환하고, GSAP을 활용해 다양한 애니메이션을 구현했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Integration</span>
-                  <img class="archive__card-img" src="assets/images/img_braze_iam.png" alt="Braze Inapp 메시지 UI · 이벤트 데이터 연동" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_braze_iam.png" alt="Braze Inapp 메시지 UI · 이벤트 데이터 연동" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-braze" aria-label="Braze Inapp 메시지 UI · 이벤트 데이터 연동 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">Braze Inapp 메시지 UI · 이벤트 데이터 연동</h3>
                   <p class="archive__card-desc">인앱 메시지 UI 개발부터 Braze 커스텀 이벤트 연동 및 데이터 세팅까지 함께 진행했습니다.</p>
                 </article>
@@ -610,20 +664,35 @@
               <span class="archive__year-label" aria-hidden="true">2024</span>
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Launch</span>
-                  <img class="archive__card-img" src="assets/images/img_devloper.png" alt="페이플 개발가이드페이지" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_devloper.png" alt="페이플 개발가이드페이지" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-devcenter" aria-label="페이플 개발가이드페이지 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 개발가이드페이지</h3>
                   <p class="archive__card-desc">개발자 연동 가이드 페이지로, 코드 복사 기능을 포함한 다양한 UI 기능을 직접 개발했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Payment</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_appcard.png" alt="페이플 APP카드 결제창" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_appcard.png" alt="페이플 APP카드 결제창" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-appcard" aria-label="페이플 APP카드 결제창 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 APP카드 결제창</h3>
                   <p class="archive__card-desc">API 호출로 앱카드 목록을 불러오고, 입력값 유효성 검사(Validation) 등 프론트엔드 기본 기능을 담당했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_dashboard.png" alt="페이플 대시보드" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_dashboard.png" alt="페이플 대시보드" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-dashboard" aria-label="페이플 대시보드 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 대시보드</h3>
                   <p class="archive__card-desc">Chart.js 커스텀 작업과 Datepicker 연동을 포함한 대시보드 UI를 구현했습니다.</p>
                 </article>
@@ -635,26 +704,46 @@
               <span class="archive__year-label" aria-hidden="true">2023</span>
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Renewal</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_main.png" alt="페이플 홈페이지 리뉴얼" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_main.png" alt="페이플 홈페이지 리뉴얼" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-payple-main" aria-label="페이플 홈페이지 리뉴얼 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 홈페이지 리뉴얼</h3>
                   <p class="archive__card-desc">Vue.js 컴포넌트 기반으로 GSAP 애니메이션을 구현하고, SEO 최적화로 Core Web Vitals를 통과하며 성능 지표 50% 이상 향상시켰습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Launch</span>
-                  <img class="archive__card-img" src="assets/images/img_devloper.png" alt="페이플 신규 관리자페이지" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_devloper.png" alt="페이플 신규 관리자페이지" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-admin" aria-label="페이플 신규 관리자페이지 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 신규 관리자페이지</h3>
                   <p class="archive__card-desc">신규 관리자 페이지 UI를 퍼블리싱했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Launch</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_onboard.png" alt="페이플 온보딩" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_onboard.png" alt="페이플 온보딩" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-onboard" aria-label="페이플 온보딩 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 온보딩</h3>
                   <p class="archive__card-desc">신규 가입자를 위한 온보딩 페이지 UI를 퍼블리싱했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Launch</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_developercenter.png" alt="페이플 개발자센터" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_developercenter.png" alt="페이플 개발자센터" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-devcenter-2023" aria-label="페이플 개발자센터 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 개발자센터</h3>
                   <p class="archive__card-desc">SEO를 고려해 Next.js(React)로 구현했으며, 코드 블럭 복사 등 다양한 UI 기능을 개발했습니다.</p>
                 </article>
@@ -667,13 +756,23 @@
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_drg.png" alt="닥터G" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_drg.png" alt="닥터G" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-drg" aria-label="닥터G 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">닥터G</h3>
                   <p class="archive__card-desc">모바일 페이지의 각종 UI를 vw 기반으로 구현했으며, Lottie 애니메이션을 적용했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
-                  <span class="archive__card-tag">Payment</span>
-                  <img class="archive__card-img" src="assets/images/img_payple_global.png" alt="페이플 해외링크 신규 오픈" loading="lazy">
+                  <span class="archive__card-tag">Project</span>
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_payple_global.png" alt="페이플 해외링크 신규 오픈" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-global" aria-label="페이플 해외링크 신규 오픈 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">페이플 해외링크 신규 오픈</h3>
                   <p class="archive__card-desc">처음으로 백엔드 개발자와 협업한 프로젝트로, 협업 과정에서 웹 시스템 전반의 흐름을 이해할 수 있었습니다.</p>
                 </article>
@@ -686,13 +785,23 @@
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_macrogen.png" alt="마크로젠" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_macrogen.png" alt="마크로젠" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-macrogen" aria-label="마크로젠 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">마크로젠</h3>
                   <p class="archive__card-desc">처음으로 Git을 사용한 프로젝트로, 퍼블리셔 3명이 협업하며 Git 기반 협업 방식을 익혔습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_tselfa.png" alt="천재교육 T셀파" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_tselfa.png" alt="천재교육 T셀파" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-tselfa" aria-label="천재교육 T셀파 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">천재교육 T셀파</h3>
                   <p class="archive__card-desc">3개 이상의 회사가 함께한 초대형 프로젝트로, 다양한 조직 간 협업 방식에 대한 이해도를 높일 수 있었습니다.</p>
                 </article>
@@ -705,19 +814,34 @@
               <div class="archive__cards" data-anim="stagger">
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_erbank.png" alt="ERBANK" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_erbank.png" alt="ERBANK" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-erbank" aria-label="ERBANK 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">ERBANK</h3>
                   <p class="archive__card-desc">Vue.js 기반 프로젝트로, 처음으로 UI 라이브러리를 직접 커스텀하며 활용했습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_pablo.png" alt="Pablo" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_pablo.png" alt="Pablo" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-pablo" aria-label="Pablo 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">Pablo</h3>
                   <p class="archive__card-desc">Vue.js 기반 단말기 프로젝트로, 퍼블리싱 애니메이션의 성능 이슈를 처음으로 경험하며 렌더링 최적화의 중요성을 깨달았습니다.</p>
                 </article>
                 <article class="archive__card" data-anim="reveal">
                   <span class="archive__card-tag">Project</span>
-                  <img class="archive__card-img" src="assets/images/img_enuma.png" alt="Enuma" loading="lazy">
+                  <div class="archive__card-media">
+                    <img class="archive__card-img" src="assets/images/img_enuma.png" alt="Enuma" loading="lazy">
+                    <button class="project__overlay" type="button" data-modal="modal-archive-enuma" aria-label="Enuma 상세 보기">
+                      <span class="project__overlay-label">작업 회고 →</span>
+                    </button>
+                  </div>
                   <h3 class="archive__card-title">Enuma</h3>
                   <p class="archive__card-desc">Vue.js 기반 프로젝트로, 처음으로 보수를 받고 진행한 작업이었던 만큼 프로 의식과 책임감을 배웠습니다.</p>
                 </article>
@@ -808,5 +932,38 @@
 
     </div>
   </footer>
+
+  <!-- ── 프로젝트 모달 (내용은 assets/modals/*.html에서 fetch로 로드) ── -->
+  <dialog class="modal" id="modal-devcenter"        aria-labelledby="mt-devcenter"></dialog>
+  <dialog class="modal" id="modal-payple-main"      aria-labelledby="mt-payple-main"></dialog>
+  <dialog class="modal" id="modal-tselfa"           aria-labelledby="mt-tselfa"></dialog>
+  <dialog class="modal" id="modal-macrogen"         aria-labelledby="mt-macrogen"></dialog>
+  <dialog class="modal" id="modal-fnf"              aria-labelledby="mt-fnf"></dialog>
+  <!-- ── Labs 모달 ── -->
+  <dialog class="modal" id="modal-portfolio-2026"   aria-labelledby="mt-portfolio-2026"></dialog>
+  <dialog class="modal" id="modal-portfolio-2025"   aria-labelledby="mt-portfolio-2025"></dialog>
+  <dialog class="modal" id="modal-portfolio-2022"   aria-labelledby="mt-portfolio-2022"></dialog>
+  <dialog class="modal" id="modal-portfolio-2020"   aria-labelledby="mt-portfolio-2020"></dialog>
+  <!-- ── Archive 모달 ── -->
+  <dialog class="modal" id="modal-rankingdak"              aria-labelledby="mt-rankingdak"></dialog>
+  <dialog class="modal" id="modal-archive-analytics"       aria-labelledby="mt-archive-analytics"></dialog>
+  <dialog class="modal" id="modal-archive-promo"           aria-labelledby="mt-archive-promo"></dialog>
+  <dialog class="modal" id="modal-archive-braze"           aria-labelledby="mt-archive-braze"></dialog>
+  <dialog class="modal" id="modal-archive-appcard"         aria-labelledby="mt-archive-appcard"></dialog>
+  <dialog class="modal" id="modal-archive-dashboard"       aria-labelledby="mt-archive-dashboard"></dialog>
+  <dialog class="modal" id="modal-archive-admin"           aria-labelledby="mt-archive-admin"></dialog>
+  <dialog class="modal" id="modal-archive-onboard"         aria-labelledby="mt-archive-onboard"></dialog>
+  <dialog class="modal" id="modal-archive-devcenter-2023"  aria-labelledby="mt-archive-devcenter-2023"></dialog>
+  <dialog class="modal" id="modal-archive-drg"             aria-labelledby="mt-archive-drg"></dialog>
+  <dialog class="modal" id="modal-archive-global"          aria-labelledby="mt-archive-global"></dialog>
+  <dialog class="modal" id="modal-archive-erbank"          aria-labelledby="mt-archive-erbank"></dialog>
+  <dialog class="modal" id="modal-archive-pablo"           aria-labelledby="mt-archive-pablo"></dialog>
+  <dialog class="modal" id="modal-archive-enuma"           aria-labelledby="mt-archive-enuma"></dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/DrawSVGPlugin.min.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
