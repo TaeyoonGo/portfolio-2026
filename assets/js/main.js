@@ -465,8 +465,12 @@ function initKakaoMap() {
   });
 
   const geocoder = new kakao.maps.services.Geocoder();
-  geocoder.addressSearch("서울 강동구 고덕동 263-3", (result, status) => {
-    if (status !== kakao.maps.services.Status.OK) return;
+  geocoder.addressSearch("서울특별시 강동구 고덕동 263-3", (result, status) => {
+    console.log("[KakaoMap] geocoder status:", status, result);
+    if (status !== kakao.maps.services.Status.OK) {
+      console.warn("[KakaoMap] 주소 검색 실패:", status);
+      return;
+    }
 
     const coords = new kakao.maps.LatLng(result[0].y, result[0].x);
     const marker = new kakao.maps.Marker({ map, position: coords });
