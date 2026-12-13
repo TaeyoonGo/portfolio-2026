@@ -192,6 +192,13 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
   letter-spacing: .06em;
 }
 [data-theme="dark"] .ph__wip-label { color: var(--dark-mute); }
+.ph__wip-date {
+  font-family: var(--f-mono);
+  font-size: .75rem;
+  color: var(--ink-mute);
+  letter-spacing: .04em;
+}
+[data-theme="dark"] .ph__wip-date { color: var(--dark-mute); }
 
 @keyframes wip-pulse {
   0%, 100% { opacity: 1;   transform: scale(1); }
@@ -512,6 +519,15 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
 .about__aside {
   position: sticky;
   top: calc(var(--header-h) + 24px);
+}
+
+.about__profile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
 }
 
 .about__content {
