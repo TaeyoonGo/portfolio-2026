@@ -74,6 +74,7 @@ body {
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
+  overflow-x: clip;   /* 가로 스크롤 방지 (clip: sticky 보존, hidden: sticky 깨짐) */
   color: var(--ink);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -1514,10 +1515,11 @@ img.labs__card-thumb {
   .expertise__item { grid-template-columns: 1fr; gap: 16px; }
 
   /* ── Skills ── */
-  /* Phase 1 모바일: 높이 줄이고 가로 스크롤로 대체 (Phase 2에서 pin + scrub으로 교체) */
+  /* 모바일: 높이 줄이고 내부 가로 스크롤로 대체 (Phase 2에서 pin + scrub으로 교체) */
   .skills {
     height: auto;
     min-height: 50svh;
+    max-width: 100vw;   /* flex 컨테이너가 뷰포트를 초과하지 않도록 */
     overflow-x: auto;
     overflow-y: hidden;
   }
