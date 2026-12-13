@@ -464,7 +464,23 @@ function initContact() {
     e.preventDefault();
     if (btn.disabled) return;
 
-    const data = new FormData(form);
+    const data    = new FormData(form);
+    const name    = data.get("name")?.trim();
+    const email   = data.get("email")?.trim();
+    const subject = data.get("subject")?.trim();
+    const message = data.get("message")?.trim();
+
+    /* 필수 항목 검사 */
+    if (!name || !email || !subject || !message) {
+      showAlert("error", "모든 항목을 입력해 주세요.");
+      return;
+    }
+
+    /* 이메일 형식 검사 */
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAlert("error", "올바른 이메일 주소를 입력해 주세요.");
+      return;
+    }
 
     btn.disabled    = true;
     btn.textContent = "Sending…";
