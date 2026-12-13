@@ -1198,11 +1198,14 @@ img.labs__card-thumb {
   gap: clamp(24px, 3.5vw, 36px);
 }
 
-/* 미디어 플레이스홀더 (지도 대체 영역) */
-.contact__media { flex-shrink: 0; }
-[data-theme="dark"] .contact__media {
-  background: rgba(255, 255, 255, .04);
-  border-color: var(--dark-rule);
+/* 카카오맵 영역 */
+.contact__media {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);  /* 지도 로딩 전 배경 */
 }
 
 /* 연락처 정보 블록 */

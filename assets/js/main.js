@@ -452,6 +452,42 @@ function initAlert() {
 }
 
 /* ════════════════════════════════════════
+   카카오맵
+   주소 → 지오코딩 → 마커 + 인포윈도우 표시
+════════════════════════════════════════ */
+function initKakaoMap() {
+  const container = document.getElementById("kakao-map");
+  if (!container || typeof kakao === "undefined") return;
+
+  const map = new kakao.maps.Map(container, {
+    center: new kakao.maps.LatLng(37.556, 127.154),
+    level: 3,
+  });
+
+  const geocoder = new kakao.maps.services.Geocoder();
+  geocoder.addressSearch("서울 강동구 고덕동 263-3", (result, status) => {
+    if (status !== kakao.maps.services.Status.OK) return;
+
+    const coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+    const marker = new kakao.maps.Marker({ map, position: coords });
+
+    const infowindow = new kakao.maps.InfoWindow({
+      content: [
+        '<div style="padding:10px 14px;',
+        'font-family:\'PretendardNew\',-apple-system,sans-serif;',
+        'font-size:13px;line-height:1.5;white-space:nowrap;">',
+        '<strong style="display:block;margin-bottom:2px;color:#0F172A;">고태윤 (Taeyoon Ko)</strong>',
+        '<span style="color:#64748B;">서울 강동구 고덕동 263-3 정문 2층</span>',
+        '</div>',
+      ].join(""),
+    });
+
+    infowindow.open(map, marker);
+    map.setCenter(coords);
+  });
+}
+
+/* ════════════════════════════════════════
    Contact 폼 — EmailJS 전송
    from_name / from_email / subject / message
 ════════════════════════════════════════ */
@@ -670,6 +706,9 @@ initArchiveYearNav();
 
 /* 프로젝트 모달: prefers-reduced-motion 무관, 항상 실행 */
 initModal();
+
+/* 카카오맵: prefers-reduced-motion 무관, 항상 실행 */
+initKakaoMap();
 
 /* 커스텀 알림 팝업 초기화 */
 initAlert();
