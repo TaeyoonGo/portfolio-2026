@@ -25,6 +25,10 @@
   --accent-soft: #DBEAFE;
   --accent-on-dark: #60A5FA;
 
+  /* 상태 색 */
+  --success: #22c55e;
+  --danger:  #ef4444;
+
   /* 다크 섹션 */
   --dark: #0F172A;
   --dark-soft: #CBD5E1;
@@ -1539,4 +1543,66 @@ img.labs__card-thumb {
   .modal__title { padding-right: 44px; }
   .modal__stack { padding: 0 20px 16px; }
   .modal__body { padding: 20px 20px 32px; gap: 20px; }
+}
+
+/* ── 커스텀 알림 팝업 ── */
+.c-alert {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .5);
+  opacity: 0;
+  pointer-events: none;
+}
+.c-alert.is-open { pointer-events: auto; }
+
+.c-alert__box {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem 2rem;
+  min-width: 300px;
+  max-width: 420px;
+  width: calc(100% - 48px);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .2);
+}
+
+.c-alert__icon {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.c-alert--success .c-alert__icon { color: var(--success); }
+.c-alert--error   .c-alert__icon { color: var(--danger); }
+
+.c-alert__msg {
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  color: var(--ink);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  white-space: pre-line;
+}
+
+.c-alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem 2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.c-alert__close:hover {
+  background: var(--ink);
+  color: var(--white);
 }

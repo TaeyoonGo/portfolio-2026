@@ -397,9 +397,63 @@ function initContactWordmark() {
 }
 
 /* ════════════════════════════════════════
+   커스텀 알림 팝업
+   showAlert("success" | "error", "메시지")
+   hideAlert()
+════════════════════════════════════════ */
+function showAlert(type, msg) {
+  const el   = document.getElementById("c-alert");
+  const box  = el?.querySelector(".c-alert__box");
+  const icon = el?.querySelector(".c-alert__icon");
+  const msgEl = el?.querySelector(".c-alert__msg");
+  if (!el || !box) return;
+
+  /* 이전 상태 초기화 */
+  el.classList.remove("c-alert--success", "c-alert--error");
+  el.classList.add(`c-alert--${type}`, "is-open");
+
+  icon.textContent = type === "success" ? "✓" : "✗";
+  msgEl.textContent = msg;
+
+  /* GSAP 등장 */
+  gsap.fromTo(el,  { opacity: 0 },              { opacity: 1, duration: 0.3, ease: "power2.out" });
+  gsap.fromTo(box, { scale: 0.88, yPercent: 4 }, { scale: 1, yPercent: 0, duration: 0.45, ease: "expo.out" });
+}
+
+function hideAlert() {
+  const el  = document.getElementById("c-alert");
+  const box = el?.querySelector(".c-alert__box");
+  if (!el) return;
+
+  /* GSAP 퇴장 */
+  gsap.to(box, { scale: 0.94, yPercent: -4, duration: 0.25, ease: "power2.in" });
+  gsap.to(el,  {
+    opacity: 0,
+    duration: 0.25,
+    ease: "power2.in",
+    onComplete: () => {
+      el.classList.remove("is-open", "c-alert--success", "c-alert--error");
+    },
+  });
+}
+
+function initAlert() {
+  const el  = document.getElementById("c-alert");
+  const btn = el?.querySelector(".c-alert__close");
+  if (!el) return;
+
+  /* 닫기 버튼 */
+  btn?.addEventListener("click", hideAlert);
+
+  /* 오버레이(backdrop) 클릭으로 닫기 */
+  el.addEventListener("click", (e) => {
+    if (e.target === el) hideAlert();
+  });
+}
+
+/* ════════════════════════════════════════
    Contact 폼 — EmailJS 전송
    from_name / from_email / subject / message
-   전송 중 버튼 비활성 → 완료·실패 텍스트 전환
 ════════════════════════════════════════ */
 function initContact() {
   const form = document.getElementById("contact-form");
@@ -423,18 +477,14 @@ function initContact() {
         message:    data.get("message"),
       });
 
-      btn.textContent = "Sent ✓";
+      showAlert("success", "메일이 전송되었습니다.\n빠른 시일 내에 회신 드리겠습니다.");
       form.reset();
-
-      /* 3초 후 버튼 원래대로 복원 */
-      setTimeout(() => {
-        btn.disabled    = false;
-        btn.textContent = "Send";
-      }, 3000);
     } catch (err) {
       console.error("EmailJS 전송 실패:", err);
-      btn.textContent = "Failed. Retry?";
+      showAlert("error", "전송에 실패했습니다.\n잠시 후 다시 시도해 주세요.");
+    } finally {
       btn.disabled    = false;
+      btn.textContent = "Send";
     }
   });
 }
@@ -604,6 +654,9 @@ initArchiveYearNav();
 
 /* 프로젝트 모달: prefers-reduced-motion 무관, 항상 실행 */
 initModal();
+
+/* 커스텀 알림 팝업 초기화 */
+initAlert();
 
 /* Contact 폼 EmailJS: prefers-reduced-motion 무관, 항상 실행 */
 initContact();

@@ -960,6 +960,15 @@
   <dialog class="modal" id="modal-archive-pablo"           aria-labelledby="mt-archive-pablo"></dialog>
   <dialog class="modal" id="modal-archive-enuma"           aria-labelledby="mt-archive-enuma"></dialog>
 
+  <!-- 커스텀 알림 팝업 -->
+  <div class="c-alert" id="c-alert" role="alertdialog" aria-modal="true" aria-labelledby="c-alert-msg">
+    <div class="c-alert__box">
+      <span class="c-alert__icon" aria-hidden="true"></span>
+      <p class="c-alert__msg" id="c-alert-msg"></p>
+      <button class="c-alert__close" type="button" aria-label="닫기">Close</button>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
