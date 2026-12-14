@@ -9,3 +9,5 @@ assets/js/*.map
 .DS_Store
 .idea/
 *.iml
+check-console.cjs
+check-reduced-motion.cjs

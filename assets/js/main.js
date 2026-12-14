@@ -304,19 +304,22 @@ function initReveal() {
       });
     });
 
-  /* split */
-  gsap.utils.toArray("[data-anim='split']").forEach((el) => {
-    const split = new SplitText(el, { type: "lines", mask: "lines" });
-    gsap.from(split.lines, {
-      yPercent: 100,
-      duration: MOTION.base,
-      stagger:  MOTION.stagger,
-      scrollTrigger: {
-        trigger: el,
-        start:   "top 88%",
-        once:    true,
-      },
+  /* split — 폰트 로드 완료 후 실행 (SplitText 라인 분할 정확도 보장) */
+  document.fonts.ready.then(() => {
+    gsap.utils.toArray("[data-anim='split']").forEach((el) => {
+      const split = new SplitText(el, { type: "lines", mask: "lines" });
+      gsap.from(split.lines, {
+        yPercent: 100,
+        duration: MOTION.base,
+        stagger:  MOTION.stagger,
+        scrollTrigger: {
+          trigger: el,
+          start:   "top 88%",
+          once:    true,
+        },
+      });
     });
+    ScrollTrigger.refresh();
   });
 
   /* stagger */

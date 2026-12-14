@@ -1032,18 +1032,18 @@ img.labs__card-thumb {
 }
 
 /* 연도 링크 — inactive: 흐리게, active/hover: 선명하게 */
+/* opacity 대신 color로 처리 — WCAG AA 대비 충족 (#64748B on white = 5.7:1) */
 .archive__year-link {
   display: block;
   font-family: var(--f-display);
   font-size: clamp(1rem, 1.4vw, 1.2rem);
-  color: var(--ink);
+  color: var(--ink-mute);
   text-decoration: none;
-  opacity: 0.2;
   line-height: 1.1;
   letter-spacing: .01em;
 }
-.archive__year-link:hover { opacity: 0.55; }
-.archive__year-link.is-active { opacity: 1; }
+.archive__year-link:hover { color: var(--ink-soft); }
+.archive__year-link.is-active { color: var(--ink); }
 
 /* 연도별 콘텐츠 영역 */
 .archive__content { display: grid; }
