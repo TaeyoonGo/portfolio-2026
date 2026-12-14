@@ -598,6 +598,20 @@ function initMobileMenu() {
 
   const items = dialog.querySelectorAll(".menu__link");
 
+  /* 메뉴 링크 클릭 → 닫기 → 해당 섹션으로 이동 */
+  items.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = link.getAttribute("href");
+      dialog.close();
+      /* dialog 닫힘 애니메이션(transition) 후 스크롤 */
+      setTimeout(() => {
+        const section = document.querySelector(target);
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+    });
+  });
+
   const observer = new MutationObserver(() => {
     if (dialog.open) {
       gsap.from(items, {

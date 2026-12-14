@@ -538,9 +538,9 @@ main:focus { outline: none; }   /* 스킵 링크 이동 대상 */
 
 /* 굵은 한 줄 소개 */
 .about__lead {
-  font-size: var(--t-statement);
+  font-size: clamp(1.25rem, 0.85rem + 1.4vw, 1.875rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--ink);
 }
 
