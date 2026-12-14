@@ -70,7 +70,11 @@ function initHeaderTheme() {
    4. 네비 링크 등장
    5. 헤더 TY 로고 그리기
 ════════════════════════════════════════ */
+let introPlayed = false; /* 새로고침 시 1회만 실행 — 리사이즈 시 재실행 방지 */
+
 function initIntro() {
+  if (introPlayed) return;
+  introPlayed = true;
   const header     = document.querySelector(".header");
   const headerLogo = document.querySelector(".header .ty-mark");
   const navLinks   = document.querySelectorAll(".nav__link");
