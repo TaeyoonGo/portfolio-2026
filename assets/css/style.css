@@ -856,10 +856,12 @@ img.labs__card-thumb {
 }
 
 /* 단일 이미지 — 호버 줌 */
+/* width/height 속성 추가 후 intrinsic 비율 반영 방지: aspect-ratio로 고정 */
 .project__imgs .project__img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   transition: transform .45s ease;
 }
 .project__imgs:hover .project__img {
