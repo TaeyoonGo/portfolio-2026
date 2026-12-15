@@ -466,6 +466,7 @@ function initKakaoMap() {
   const container = document.getElementById("kakao-map");
   if (!container || typeof kakao === "undefined") return;
 
+  kakao.maps.load(() => {
   const map = new kakao.maps.Map(container, {
     center: new kakao.maps.LatLng(37.556, 127.154),
     level: 3,
@@ -496,6 +497,7 @@ function initKakaoMap() {
     infowindow.open(map, marker);
     map.setCenter(coords);
   });
+  }); /* kakao.maps.load */
 }
 
 /* ════════════════════════════════════════
